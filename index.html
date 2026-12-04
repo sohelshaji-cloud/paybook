@@ -151,9 +151,9 @@ label.lbl{display:block;font-weight:700;margin:16px 0 6px}
 
 /* ===== জমা–খরচ ===== */
 .sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:var(--r-sm);overflow:hidden}
-.sum{padding:14px 12px;text-align:start;background:var(--surface)}
+.sum{min-width:0;padding:14px 12px;text-align:start;background:var(--surface)}
 .sum .k{font-size:.85rem;font-weight:600;color:var(--muted)}
-.sum .v{font-family:var(--num);font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-word;direction:ltr;line-height:1.15;margin-top:4px}
+.sum .v{font-family:var(--num);font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:pre;overflow:hidden;direction:ltr;line-height:1.15;margin-top:4px}
 [dir="rtl"] .sum .v{text-align:right}
 .sum.g .v{color:var(--good)}.sum.y .v{color:var(--ink)}.sum.b .v{color:var(--pri)}.sum.r .v{color:var(--bad)}
 .entry{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -871,7 +871,7 @@ function render() {
 }
 
 /* ---------- ১. বেতন ---------- */
-function fitNum(el){ if(!el) return; el.style.fontSize=''; requestAnimationFrame(()=>{ let fs=parseFloat(getComputedStyle(el).fontSize), n=0; while(el.scrollWidth>el.clientWidth+1 && fs>22 && n++<40){ fs-=2; el.style.fontSize=fs+'px'; } }); }
+function fitNum(el,min){ if(!el) return; min=min||16; el.style.fontSize=''; requestAnimationFrame(()=>{ let fs=parseFloat(getComputedStyle(el).fontSize), n=0; while(el.scrollWidth>el.clientWidth+1 && fs>min && n++<40){ fs-=2; el.style.fontSize=fs+'px'; } }); }
 addEventListener('resize',()=>fitNum(document.getElementById('pay-net')));
 function renderPay() {
   const p = computeMonth(viewMonth), thisM = todayStr().slice(0, 7), future = viewMonth > thisM;
@@ -1284,10 +1284,10 @@ function renderMoney() {
   mon.forEach(e => { const a = Number(e.amount) || 0; if (e.type === 'deposit') addTo(dep, curOf(e), a); if (e.type === 'expense') addTo(exp, curOf(e), a); });
   const people = personBalances(), recv = {}, pay = {};
   people.forEach(p => Object.entries(p.net).forEach(([c, n]) => { if (n > 0) addTo(recv, c, n); else if (n < 0) addTo(pay, c, -n); }));
-  document.getElementById('m-dep').textContent = multi(dep);
-  document.getElementById('m-exp').textContent = multi(exp);
-  document.getElementById('m-recv').textContent = multi(recv);
-  document.getElementById('m-pay').textContent = multi(pay);
+  document.getElementById('m-dep').textContent = multi(dep).split(' · ').join('\n'); fitNum(document.getElementById('m-dep'));
+  document.getElementById('m-exp').textContent = multi(exp).split(' · ').join('\n'); fitNum(document.getElementById('m-exp'));
+  document.getElementById('m-recv').textContent = multi(recv).split(' · ').join('\n'); fitNum(document.getElementById('m-recv'));
+  document.getElementById('m-pay').textContent = multi(pay).split(' · ').join('\n'); fitNum(document.getElementById('m-pay'));
   const open = people.filter(p => Object.values(p.net).some(n => Math.abs(n) > 0.004));
   document.getElementById('people-card').classList.toggle('hidden', !open.length);
   document.getElementById('people-list').innerHTML = open.map(p => {
