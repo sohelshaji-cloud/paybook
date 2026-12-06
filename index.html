@@ -315,7 +315,7 @@ body[data-tab="home"] .clock{display:none}
 .wband{position:absolute;left:12%;right:12%;top:96px;height:48px;border-radius:12px;background:var(--info-bg);border:2px solid var(--pri);pointer-events:none}
 .wheel{position:relative;width:96px;height:240px;overflow-y:scroll;scroll-snap-type:y mandatory;padding:96px 0;scrollbar-width:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
 .wheel::-webkit-scrollbar{display:none}
-.wi{height:48px;line-height:48px;scroll-snap-align:start;font-family:var(--num);font-size:2rem;font-weight:700;color:var(--ink)}
+.wi{height:48px;line-height:48px;scroll-snap-align:center;scroll-snap-stop:always;cursor:pointer;font-family:var(--num);font-size:2rem;font-weight:700;color:var(--ink)}
 .wcolon{font-size:2.2rem;font-weight:700;z-index:1}
 .tpbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tpbtns .btn + .btn{margin-top:0}
@@ -963,7 +963,7 @@ function timeField(id, val, cb, sug, label, allowEmpty) {
 function setTF(id, v) { const el = document.getElementById(id); if (!el) return; el.value = v || ''; el.querySelector('.num').textContent = v || '--:--'; }
 let TP = null;
 const TP_H = 48;
-function wheel(id, n, step) { let h = ''; for (let i = 0; i < n; i += step) h += `<div class="wi">${String(i).padStart(2, '0')}</div>`; return `<div class="wheel" id="${id}" onscroll="tpScroll()">${h}</div>`; }
+function wheel(id, n, step) { let h = ''; for (let i = 0; i < n; i += step) h += `<div class="wi" onclick="tpPick('${id}',${i})">${String(i).padStart(2, '0')}</div>`; return `<div class="wheel" id="${id}" onscroll="tpScroll()">${h}</div>`; }
 function openTP(id) {
   const el = document.getElementById(id), v = el.value || el.dataset.sug || '08:00';
   TP = { id, h: Number(v.split(':')[0]), m: Number(v.split(':')[1]) };
@@ -987,6 +987,7 @@ function tpScroll() {
   TP.m = Math.min(59, Math.max(0, Math.round(document.getElementById('tp-m').scrollTop / TP_H)));
   tpView();
 }
+function tpPick(id, i) { const w = document.getElementById(id); if (w) w.scrollTo({ top: i * TP_H, behavior: 'smooth' }); }
 function tpView() { const v = document.getElementById('tp-view'); if (v) v.textContent = `${String(TP.h).padStart(2, '0')}:${String(TP.m).padStart(2, '0')}`; }
 function tpSet(v) { const [h, m] = v.split(':').map(Number); TP.lock = true; TP.h = h; TP.m = m; document.getElementById('tp-h').scrollTop = h * TP_H; document.getElementById('tp-m').scrollTop = m * TP_H; tpView(); setTimeout(() => { if (TP) TP.lock = false; }, 150); }
 function tpDone(force) {
