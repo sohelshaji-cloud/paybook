@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayBook টেস্টার হোন · Become a PayBook tester</title>
+<meta name="description" content="PayBook অ্যাপ টেস্ট করতে দুই ধাপ: গ্রুপে যোগ দিন, তারপর Play Store থেকে ইনস্টল করুন।">
+<meta property="og:title" content="PayBook টেস্টার হোন">
+<meta property="og:description" content="কোরিয়ায় কাজের সময়, বেতন আর ওভারটাইমের হিসাব — দুই চাপে ইনস্টল করুন।">
+<meta property="og:image" content="https://sohelshaji-cloud.github.io/paybook/icons/icon-512.png">
+<meta name="theme-color" content="#1D4A73">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--hero:#1D4A73;--acc:#FFC20E;--ink:#14263a;--muted:#5a6b80;--bg:#eef2f7}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans Bengali",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:linear-gradient(160deg,#1D4A73,#123150);color:#fff;text-align:center;padding:34px 20px 70px}
+  header img{width:84px;height:84px;border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  h1{margin:14px 0 4px;font-size:30px;font-weight:800}
+  header p{margin:0;opacity:.85;font-size:16px}
+  main{max-width:520px;margin:-46px auto 40px;padding:0 16px}
+  .step{background:#fff;border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:0 2px 0 #d6dee8}
+  .num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--hero);color:#fff;font-weight:800;align-items:center;justify-content:center;margin-right:8px}
+  .step h2{display:flex;align-items:center;margin:0 0 8px;font-size:20px}
+  .step p{margin:0 0 14px;color:var(--muted);font-size:15px}
+  .btn{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:18px;padding:15px;border-radius:14px;background:var(--acc);color:#1b1b1b}
+  .btn.blue{background:var(--hero);color:#fff}
+  .done{display:none;margin-top:10px;color:#0E7A3E;font-weight:700;text-align:center}
+  .step.ok .done{display:block}
+  .note{background:#fff7d6;border-radius:16px;padding:14px 16px;font-size:15px}
+  .en{color:var(--muted);font-size:13px;display:block}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <img src="icons/icon-512.png" alt="PayBook">
+  <h1>PayBook</h1>
+  <p>কোরিয়ায় কাজের সময়, বেতন আর ওভারটাইমের সহজ হিসাব</p>
+</header>
+<main>
+  <div class="step" id="s1">
+    <h2><span class="num">১</span>টেস্টার গ্রুপে যোগ দিন</h2>
+    <p>ফোনের Play Store-এ যে Gmail আছে, সেটা দিয়েই "Join group" চাপুন।<span class="en">Join the tester group with the Gmail you use on Play Store.</span></p>
+    <a class="btn blue" href="https://groups.google.com/g/paybook-testers" target="_blank" rel="noopener" onclick="mark('s1')">গ্রুপে যোগ দিন · Join group</a>
+    <div class="done">✓ হয়ে গেলে ২ নম্বর ধাপে যান</div>
+  </div>
+  <div class="step" id="s2">
+    <h2><span class="num">২</span>অ্যাপ ইনস্টল করুন</h2>
+    <p>"Become a tester" চাপুন, তারপর Play Store থেকে Install করুন।<span class="en">Tap "Become a tester", then install from Play Store.</span></p>
+    <a class="btn" href="https://play.google.com/apps/testing/com.paybook.korea" target="_blank" rel="noopener" onclick="mark('s2')">টেস্টার হোন ও ইনস্টল করুন · Install</a>
+    <div class="done">✓ ধন্যবাদ! অ্যাপটা ১৪ দিন ফোনে রাখুন</div>
+  </div>
+  <div class="note">🙏 অনুরোধ: অ্যাপটা অন্তত <b>১৪ দিন</b> ফোনে রাখুন আর মাঝে মাঝে খুলে কাজের সময় লিখুন। এতে অ্যাপটা সবার জন্য Play Store-এ আসতে পারবে।<span class="en">Please keep the app installed for 14 days and open it now and then.</span></div>
+</main>
+<footer>সমস্যা হলে যোগাযোগ: sohelshaji@gmail.com</footer>
+<script>
+  function mark(id){ try{ localStorage.setItem('pbjoin_'+id,'1') }catch(e){} document.getElementById(id).classList.add('ok') }
+  ['s1','s2'].forEach(function(id){ try{ if(localStorage.getItem('pbjoin_'+id)) document.getElementById(id).classList.add('ok') }catch(e){} });
+</script>
+</body>
+</html>
