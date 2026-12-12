@@ -1363,7 +1363,7 @@ function renderAds() {
       if (!adsLoaded) { const sc = document.createElement('script'); sc.async = true; sc.crossOrigin = 'anonymous'; sc.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADS.client; document.head.appendChild(sc); adsLoaded = true; }
       el.innerHTML = `<span class="adtag">${t('ad_label')}</span><ins class="adsbygoogle" data-ad-client="${ADS.client}" data-ad-slot="${id}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
       try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (_) {}
-    } else { el.classList.add('ph'); el.innerHTML = `<b>${t('ad_label')}</b><span class="num">320 × 100</span>`; }
+    } else { el.classList.add('hidden'); } // AdSense চালু না হওয়া পর্যন্ত বিজ্ঞাপনের জায়গা লুকানো
   });
 }
 /* ---------- মুদ্রার রেট ---------- */
