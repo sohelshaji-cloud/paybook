@@ -106,7 +106,7 @@ label.lbl{display:block;font-weight:700;margin:16px 0 6px}
 .badge:empty{display:none}
 .badge.ok{background:#D9F5E3;color:#0E5A2C}.badge.no{background:#FFE1DB;color:#8A2418}.badge.wait{background:rgba(255,255,255,.16);color:#fff}
 .punchwrap{padding:14px 16px 18px;background:rgba(0,0,0,.14)}
-.punch{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.punch{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .punch .wd{font-size:.7rem;text-align:center;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .pc{aspect-ratio:1/1;border:0;border-radius:9px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.85);font-family:var(--num);font-size:1.05rem;font-weight:600;display:flex;align-items:center;justify-content:center;position:relative;padding:0}
 .pc.blank{background:transparent;pointer-events:none}
@@ -989,7 +989,7 @@ function renderPunch(month) {
   for (let d = 1; d <= daysIn(month); d++) {
     const ds = `${month}-${String(d).padStart(2, '0')}`, st = dayState(ds);
     const rr = DB.records.find(x => x.date === ds), nt = rr && rr.shift === 'night' && rr.timeIn ? ' nt' : '';
-    cells += `<button class="pc ${st}${nt}${ds === td ? ' today' : ''}" onclick="openDay('${ds}')" aria-label="${dateLabel(ds)}">${dayNum(ds)}</button>`;
+    cells += `<button class="pc ${st}${nt}${ds === td ? ' today' : ''}" onclick="openDay('${ds}')" aria-label="${dateLabel(ds)}">${num(ymd(ds).d)}</button>`;
   }
   document.getElementById('punch').innerHTML = heads + cells;
   document.getElementById('legend').innerHTML = [['', 'lg_work'], ['ot', 'l_ot'], ['leave', 'd_leave'], ['absent', 'd_absent'], ['missing', 'd_missing']]
@@ -1164,7 +1164,7 @@ function renderDays() {
     else { title = '—'; cls = 'off'; }
     if (hol) sub = escapeHtml(hol) + (sub ? ' · ' + sub : '');
     if (ds === td) cls += ' today';
-    out.push(`<button class="day ${cls}" onclick="openDay('${ds}')"><div class="d"><b>${dayNum(ds)}</b><span>${wdShort(ds)}</span></div><div class="info"><div class="t">${title}</div>${sub ? `<div class="s">${sub}</div>` : ''}</div>${tag}</button>`);
+    out.push(`<button class="day ${cls}" onclick="openDay('${ds}')"><div class="d"><b>${num(ymd(ds).d)}</b><span>${wdShort(ds)}</span></div><div class="info"><div class="t">${title}</div>${sub ? `<div class="s">${sub}</div>` : ''}</div>${tag}</button>`);
   }
   document.getElementById('days-list').innerHTML = out.join('');
   renderPunch(viewMonth);
