@@ -1562,9 +1562,10 @@ function remitEntry(name) {
   if (typeof v === 'object') return v;
   return { val: Number(v) || 0, amount: DB.remitAmount || 1000000, margin: null, date: '' };
 }
+const REMIT_DEFAULT_MARGIN = { 'GME Remit': 0.012, 'Hanpass': 0.011, 'E9Pay': 0.013, 'GmoneyTrans': 0.0125, 'SentBe': 0.010, 'Western Union': 0.025 };
 function remitEffective(name) {
   const e = remitEntry(name), amt = DB.remitAmount || 1000000, r = fxRate('BDT');
-  if (!e) return { val: 0, est: false };
+  if (!e) return r ? { val: Math.round(amt * r * (1 - (REMIT_DEFAULT_MARGIN[name] ?? 0.015))), est: true, date: '' } : { val: 0, est: false };
   if (e.margin != null && r) return { val: Math.round(amt * r * (1 - e.margin)), est: e.date !== todayStr() || e.amount !== amt, date: e.date };
   return { val: e.val || 0, est: false, date: e.date };
 }
