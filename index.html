@@ -1040,6 +1040,7 @@ function renderSeverance() {
 }
 function renderHomeSummary() {
   const el = document.getElementById('h-summary'); if (!el) return;
+  fxFetch();
   const td = todayStr(), m = td.slice(0, 7), p = computeMonth(m);
   const sv = (DB.companyPay || {})[m];
   const payDay = Math.min(31, Math.max(1, DB.cfg.payDay || 10));
@@ -1513,7 +1514,7 @@ async function fxFetch() {
       fxFail = false;
     } else fxFail = true;
   } catch (_) { fxFail = true; }
-  fxLoading = false; if (currentTab === 'money') renderFx();
+  fxLoading = false; if (currentTab === 'money') renderFx(); if (currentTab === 'home') renderHomeSummary();
 }
 function fxPick(c) { fxCur = c; fxCalc('krw'); renderFx(true); }
 function fxCalc(from) {
