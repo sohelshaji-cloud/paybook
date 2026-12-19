@@ -1580,7 +1580,7 @@ function remitAmountInput(el) {
     row.style.background = isBest ? '#D9F5E3' : '';
     row.style.borderRadius = isBest ? '10px' : '';
     row.style.padding = isBest ? '12px 10px' : '';
-    const small = row.querySelectorAll('small')[1];
+    const small = row.querySelector('div.small');
     if (small && eff[i].val) small.innerHTML = (eff[i].est ? t('remit_est') + (eff[i].date ? ' · ' + eff[i].date : '') + ': ' : '') + '<b>৳' + eff[i].val.toLocaleString('en-US') + '</b>';
   });
   renderRemitBest();
@@ -1600,8 +1600,8 @@ function renderRemit() {
   document.getElementById('remit-market').innerHTML = (r
     ? `${t('remit_market')}: <b>1 BDT = ${(1 / r).toFixed(2)} KRW</b> · ${t('lakh_rate')} <b>${won(100000 / r)}</b><br>` : '') +
     `<label class="small" style="display:block;text-align:center">${t('remit_amount')}</label>
-     <div class="fxrow"><span class="fxc">₩</span><input type="text" inputmode="numeric" class="big" id="remit-amt"
-       style="text-align:center;font-size:1.6rem;font-weight:800;padding:14px" value="${amt.toLocaleString('en-US')}"
+     <div><input type="text" inputmode="numeric" class="big" id="remit-amt"
+       style="width:100%;box-sizing:border-box;text-align:center;font-size:1.6rem;font-weight:800;padding:14px" value="${amt.toLocaleString('en-US')}"
        oninput="remitAmountInput(this)"></div>
      <p class="small muted" style="margin:6px 0 0">${t('remit_auto_note')}</p>`;
   const eff = REMIT.map(([name]) => remitEffective(name));
@@ -1609,13 +1609,15 @@ function renderRemit() {
   list.innerHTML = REMIT.map(([name, url], i) => {
     const e = remitEntry(name), isBest = best > 0 && eff[i].val === best;
     const showVal = e && e.amount === amt ? e.val : '';
-    return `<div class="ln" style="${isBest ? 'background:#D9F5E3;border-radius:10px;padding:12px 10px' : ''}">
-      <span class="k" style="${isBest ? 'font-size:1.35rem;font-weight:800' : ''}">${isBest ? '🏆 ' : ''}${name}
-        <small><a href="${url}" target="_blank" rel="noopener">${t('remit_open')} ›</a></small>
-        ${eff[i].val ? `<small>${eff[i].est ? t('remit_est') + (eff[i].date ? ' · ' + eff[i].date : '') + ': ' : ''}<b>৳${eff[i].val.toLocaleString('en-US')}</b></small>` : ''}
-        ${e && e.date && (Date.now() - new Date(e.date)) > 7 * 864e5 ? `<small style="color:#B3261E">⚠️ ${t('remit_stale')}</small>` : ''}</span>
+    return `<div style="${isBest ? 'background:#D9F5E3;border-radius:12px;' : 'border-bottom:1px solid #e3e8e3;'}padding:12px 10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <span style="${isBest ? 'font-size:1.35rem;font-weight:800' : 'font-weight:700'}">${isBest ? '🏆 ' : ''}${name}</span>
+        <a href="${url}" target="_blank" rel="noopener">${t('remit_open')} ›</a>
+      </div>
+      ${eff[i].val ? `<div class="small" style="margin:4px 0">${eff[i].est ? t('remit_est') + (eff[i].date ? ' · ' + eff[i].date : '') + ': ' : ''}<b>৳${eff[i].val.toLocaleString('en-US')}</b></div>` : ''}
+      ${e && e.date && (Date.now() - new Date(e.date)) > 7 * 864e5 ? `<div class="small" style="color:#B3261E;margin:4px 0">⚠️ ${t('remit_stale')}</div>` : ''}
       <input type="text" inputmode="numeric" placeholder="${t('remit_arrive')}" value="${showVal ? showVal.toLocaleString('en-US') : ''}"
-        style="width:160px;text-align:end;padding:12px;${isBest ? 'font-size:1.3rem;font-weight:800' : ''}"
+        style="width:100%;box-sizing:border-box;text-align:end;padding:12px;margin-top:6px;${isBest ? 'font-size:1.3rem;font-weight:800' : ''}"
         oninput="remitInput('${name}', this)">
     </div>`;
   }).join('');
