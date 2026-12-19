@@ -442,7 +442,6 @@ body[data-tab="home"] .clock{display:none}
       <div id="co-result"></div>
     </div>
       <button class="btn btn-ghost" style="margin-top:10px" onclick="shareDiffReport()" data-t="hist_share"></button></div>
-    <div class="card" id="chart-card"><h2 data-t="chart_title"></h2><div id="pay-chart"></div></div>
     <div class="card" id="sev-card"><h2 data-t="sev_title"></h2><div id="sev-body"></div></div>
     <button class="btn btn-navy" id="slip-btn" onclick="openSlip(viewMonth)"></button>
     <p class="small muted" id="slip-wait" style="text-align:center;margin:8px 8px 0"></p>
@@ -1104,7 +1103,7 @@ function renderPay() {
     row(`<b>${t('l_net')}</b>`, '', `<b>${won(p.net)}</b>`, 'plus');
   }
   document.getElementById('pay-lines').innerHTML = out.join('');
-  renderCompanyCheck(p); renderPayChart(); renderSeverance();
+  renderCompanyCheck(p); renderSeverance();
   const sb = document.getElementById('slip-btn'); sb.textContent = t('sl_btn'); sb.disabled = p.running; sb.style.opacity = p.running ? .45 : 1;
   document.getElementById('slip-wait').textContent = p.running ? t('sl_wait') : '';
 }
