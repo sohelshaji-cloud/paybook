@@ -1577,7 +1577,7 @@ function remitAmountInput(el) {
   const vals=eff.map(e=>e.val).filter(v=>v>0); const best = vals.length?Math.min(...vals):0;
   [...list.children].forEach((row, i) => {
     const isBest = best > 0 && eff[i].val === best;
-    row.style.background = isBest ? '#D9F5E3' : '';
+    row.style.background = isBest ? '#D9F5E3' : ''; row.style.color = isBest ? '#0E3A22' : '';
     row.style.borderRadius = isBest ? '10px' : '';
     row.style.padding = isBest ? '12px 10px' : '';
     const small = row.querySelector('div.small');
@@ -1609,7 +1609,7 @@ function renderRemit() {
   list.innerHTML = REMIT.map(([name, url], i) => {
     const e = remitEntry(name), isBest = best > 0 && eff[i].val === best;
     const showVal = e && e.amount === amt ? e.val : '';
-    return `<div style="${isBest ? 'background:#D9F5E3;border-radius:12px;' : 'border-bottom:1px solid #e3e8e3;'}padding:12px 10px">
+    return `<div style="${isBest ? 'background:#D9F5E3;color:#0E3A22;border-radius:12px;' : 'border-bottom:1px solid #e3e8e3;'}padding:12px 10px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
         <span style="${isBest ? 'font-size:1.35rem;font-weight:800' : 'font-weight:700'}">${isBest ? '🏆 ' : ''}${name}</span>
         <a href="${url}" target="_blank" rel="noopener">${t('remit_open')} ›</a>
@@ -1635,7 +1635,7 @@ function renderRemitBest() {
   if (list && document.activeElement && list.contains(document.activeElement)) {
     [...list.children].forEach((row, i) => {
       const isBest = bestVal > 0 && remitEffective(REMIT[i][0]).val === bestVal;
-      row.style.background = isBest ? '#D9F5E3' : '';
+      row.style.background = isBest ? '#D9F5E3' : ''; row.style.color = isBest ? '#0E3A22' : '';
       row.style.borderRadius = isBest ? '10px' : '';
     });
   }
