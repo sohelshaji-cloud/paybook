@@ -439,17 +439,8 @@ body[data-tab="home"] .clock{display:none}
       <p class="small muted" data-t="co_sub" style="margin:0 0 10px"></p>
       <label class="small" for="co-gross" data-t="co_gross"></label>
       <div class="fxrow"><span class="fxc">₩</span><input type="number" inputmode="numeric" min="0" id="co-gross" class="big" placeholder="0" oninput="coInput()"></div>
-      <label class="small" for="co-net" data-t="co_net"></label>
-      <div class="fxrow"><span class="fxc">₩</span><input type="number" inputmode="numeric" min="0" id="co-net" class="big" placeholder="0" oninput="coInput()"></div>
-      <p class="small muted" data-t="hrs_title" style="margin:12px 0 6px"></p>
-      <div class="fgrid">
-        <div class="f"><label for="co-ot" data-t="hrs_ot"></label><input type="number" inputmode="decimal" min="0" step="0.5" id="co-ot" placeholder="0" oninput="coInput()"></div>
-        <div class="f"><label for="co-ns" data-t="hrs_ns"></label><input type="number" inputmode="decimal" min="0" step="0.5" id="co-ns" placeholder="0" oninput="coInput()"></div>
-        <div class="f"><label for="co-hol" data-t="hrs_hol"></label><input type="number" inputmode="decimal" min="0" step="0.5" id="co-hol" placeholder="0" oninput="coInput()"></div>
-      </div>
       <div id="co-result"></div>
     </div>
-    <div class="card" id="co-history-card"><h2 data-t="hist_title"></h2><div id="co-history"></div>
       <button class="btn btn-ghost" style="margin-top:10px" onclick="shareDiffReport()" data-t="hist_share"></button></div>
     <div class="card" id="chart-card"><h2 data-t="chart_title"></h2><div id="pay-chart"></div></div>
     <div class="card" id="sev-card"><h2 data-t="sev_title"></h2><div id="sev-body"></div></div>
@@ -954,33 +945,25 @@ addEventListener('resize',()=>fitNum(document.getElementById('pay-net')));
 function coSaved() { return (DB.companyPay && DB.companyPay[viewMonth]) || {}; }
 function renderCompanyCheck(p) {
   const sv = coSaved();
-  const g = document.getElementById('co-gross'), n = document.getElementById('co-net');
+  const g = document.getElementById('co-gross');
   if (!g) return;
   if (document.activeElement !== g) g.value = sv.gross || '';
-  if (document.activeElement !== n) n.value = sv.net || '';
-  [['co-ot', sv.ot], ['co-ns', sv.ns], ['co-hol', sv.hol]].forEach(([id, v]) => {
-    const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = v || '';
-  });
   coResult(p);
 }
 function coInput() {
   const g = parseFloat(document.getElementById('co-gross').value) || 0;
-  const n = parseFloat(document.getElementById('co-net').value) || 0;
-  const ot = parseFloat(document.getElementById('co-ot').value) || 0;
-  const ns = parseFloat(document.getElementById('co-ns').value) || 0;
-  const hol = parseFloat(document.getElementById('co-hol').value) || 0;
   DB.companyPay = DB.companyPay || {};
-  if (g || n || ot || ns || hol) DB.companyPay[viewMonth] = { gross: g || null, net: n || null, ot: ot || null, ns: ns || null, hol: hol || null };
+  if (g) DB.companyPay[viewMonth] = { gross: g };
   else delete DB.companyPay[viewMonth];
   save();
   coResult(computeMonth(viewMonth));
 }
 function coResult(p) {
   const el = document.getElementById('co-result'); if (!el) return;
-  const sv = coSaved(), cg = sv.gross || 0, cn = sv.net || 0;
+  const sv = coSaved(), cg = sv.gross || 0;
   const mw = minWage(viewMonth.slice(0, 4));
   const mwHtml = p.R.hourly < mw ? `<div class="badge no" style="margin-top:10px">${t('minwage_warn')}: ${won(p.R.hourly)} &lt; ${won(mw)}</div>` : '';
-  if (!cg && !cn && !sv.ot && !sv.ns && !sv.hol) { el.innerHTML = mwHtml + `<p class="small muted" style="margin:10px 0 0">${t('co_enter')}</p>`; return; }
+  if (!cg) { el.innerHTML = mwHtml + `<p class="small muted" style="margin:10px 0 0">${t('co_enter')}</p>`; return; }
   const row = (k, v, cls = '') => `<div class="ln"><span class="k">${k}</span><span class="money ${cls}">${v}</span></div>`;
   const signed = v => (v > 0 ? '+' : v < 0 ? '−' : '') + won(Math.abs(v));
   let h = '<div class="lines" style="margin-top:6px">';
@@ -993,13 +976,6 @@ function coResult(p) {
     else if (d < 0) { verdict = `<div class="badge no">${t('co_less')}: ${won(-d)}</div>`; reasons = t('co_reasons'); }
     else { verdict = `<div class="badge" style="background:#DCE9FF;color:#17457A">${t('co_more')}: ${won(d)}</div>`; reasons = t('co_reasons_more'); }
   }
-  if (cn) {
-    h += row(t('co_app_net'), won(p.net)) + row(t('co_co_net'), won(cn)) +
-      row(`<b>${t('co_diff')}</b>`, `<b>${signed(cn - p.net)}</b>`, Math.abs(cn - p.net) <= 1000 ? 'plus' : cn < p.net ? 'minus' : '');
-    if (cg) h += row(t('co_ded_diff'), signed((cg - cn) - (p.ins + p.tax + p.other)));
-  }
-  const hrow = (k, app, co) => co ? row(k + ` (${t('hrs_app')} ${app}h · ${t('hrs_co')} ${co}h)`, (co - app > 0 ? '+' : '') + (Math.round((co - app) * 10) / 10) + 'h', co < app ? 'minus' : 'plus') : '';
-  h += hrow(t('hrs_ot'), Math.round(p.ot * 10) / 10, sv.ot) + hrow(t('hrs_ns'), Math.round(p.ns * 10) / 10, sv.ns) + hrow(t('hrs_hol'), Math.round(p.hol * 10) / 10, sv.hol);
   h += '</div>' + verdict + (reasons ? `<p class="small muted" style="margin:10px 0 0">${reasons}</p>` : '');
   el.innerHTML = mwHtml + h;
 }
@@ -1119,7 +1095,7 @@ function renderPay() {
     row(`<b>${t('l_net')}</b>`, '', `<b>${won(p.net)}</b>`, 'plus');
   }
   document.getElementById('pay-lines').innerHTML = out.join('');
-  renderCompanyCheck(p); renderCoHistory(); renderPayChart(); renderSeverance();
+  renderCompanyCheck(p); renderPayChart(); renderSeverance();
   const sb = document.getElementById('slip-btn'); sb.textContent = t('sl_btn'); sb.disabled = p.running; sb.style.opacity = p.running ? .45 : 1;
   document.getElementById('slip-wait').textContent = p.running ? t('sl_wait') : '';
 }
