@@ -607,6 +607,38 @@ header.top .pb-word{display:block;min-width:0;font-size:30px;line-height:1.05;wh
 header.top .pb-word small{display:block;margin-top:3px;font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header.top .hbtns{flex:0 0 auto;margin-left:auto}
 @media (max-width:380px){header.top .brand{gap:9px}header.top .pb-logo{flex-basis:38px;width:38px;height:38px}header.top .pb-word{font-size:26px}}
+
+/* ===== হোম অপশন ৩: মিনিমাল ডার্ক ===== */
+#tab-home{--h3-bg:#0A0E13;--h3-card:#12181F;--h3-line:rgba(255,255,255,.08);--h3-lime:#C6F135;--h3-mut:#9AA7B4;color:#F4F7F5}
+#tab-home .clockface{text-align:start;padding:16px 4px 10px}
+#tab-home .bigtime{font-size:clamp(2.6rem,13vw,3.6rem);color:#fff;letter-spacing:0}
+#tab-home .bigdate{color:var(--h3-mut);font-weight:600;margin-top:4px}
+#tab-home .dayinfo{display:inline-block;margin-top:8px;padding:5px 12px;border:1px solid rgba(198,241,53,.35);border-radius:999px;color:var(--h3-lime);font-weight:700;font-size:.9rem}
+#tab-home .card,#tab-home .nexthol{background:var(--h3-card);border:1px solid var(--h3-line);border-radius:20px;box-shadow:none;color:#F4F7F5}
+#tab-home .punchbox{padding:18px 16px}
+#tab-home .punchbox .pstate{color:var(--h3-mut)}
+#tab-home .punchbtn{background:var(--h3-lime);color:#10160A;border:0;border-radius:16px;font-weight:800}
+#tab-home .btn-ghost{background:transparent;border:1px solid var(--h3-line);color:#F4F7F5;border-radius:16px}
+#tab-home #h-stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+#tab-home #h-stats span{flex:1 1 140px;min-width:0;background:var(--h3-card);border:1px solid var(--h3-line);border-radius:16px;padding:12px 14px;color:var(--h3-mut);overflow-wrap:anywhere}
+#tab-home #h-stats b{color:#fff}
+#tab-home #h-summary{padding:0;border:0;background:transparent}
+#tab-home .home-hero{background:linear-gradient(150deg,#12181F,#16241A 70%);border:1px solid var(--h3-line);border-radius:20px;padding:20px;margin:0;box-shadow:none}
+#tab-home .home-hero::after{background:radial-gradient(circle,rgba(198,241,53,.28),transparent 70%)}
+#tab-home .home-hero .hk{color:var(--h3-mut)}
+#tab-home .home-hero .hv{font-size:clamp(1.9rem,10vw,3rem);color:#fff}
+#tab-home .home-tiles{gap:10px;margin:10px 0 0}
+#tab-home .home-tile{background:var(--h3-card);border:1px solid var(--h3-line);border-radius:20px;color:#F4F7F5;box-shadow:none;min-height:112px;padding:16px 14px}
+#tab-home .home-tile .tk{color:var(--h3-mut);font-size:.95rem}
+#tab-home .home-tile .tv{color:#fff}
+#tab-home .home-tile.win{background:linear-gradient(150deg,#1B2410,#12181F);border-color:rgba(198,241,53,.45);color:#F4F7F5}
+#tab-home .home-tile.win .tv{color:var(--h3-lime)}
+#tab-home .quick-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+#tab-home .quick-btn{background:var(--h3-card);border:1px solid var(--h3-line);border-radius:18px;color:#F4F7F5;box-shadow:none;min-height:86px;padding:14px 4px;text-align:center;font-size:clamp(.78rem,3.6vw,.95rem);overflow-wrap:anywhere}
+#tab-home .quick-btn .qi{width:40px;height:40px;border-radius:12px;font-size:1.25rem;margin:0 auto 8px;background:rgba(198,241,53,.12)}
+#tab-home .quick-btn.q2{border-color:rgba(198,241,53,.55);background:linear-gradient(160deg,rgba(198,241,53,.16),#12181F)}
+#tab-home .nexthol{padding:16px}
+#tab-home .muted,#tab-home .small{color:var(--h3-mut)}
 </style>
 </head>
 <body>
@@ -631,7 +663,6 @@ header.top .hbtns{flex:0 0 auto;margin-left:auto}
     <div class="card punchbox" id="punchbox"></div>
     <div id="h-stats"></div>
     <div class="card" id="h-summary"></div>
-    <h2 style="margin:18px 0 4px">দ্রুত সেবা</h2>
     <div class="quick-grid">
       <button class="quick-btn" onclick="showTab('pay')"><span class="qi">👛</span>বেতন</button>
       <button class="quick-btn q2" onclick="showTab('money');setTimeout(()=>document.getElementById('remit-card').scrollIntoView({behavior:'smooth'}),80)"><span class="qi">✈️</span>রেমিটেন্স</button>
