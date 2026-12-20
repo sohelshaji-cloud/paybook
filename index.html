@@ -680,6 +680,23 @@ header.top .clock{display:flex;align-items:center;min-height:48px;padding:8px 16
 .punchbox.compact-done{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;margin:8px 0;border-radius:14px;background:var(--good-bg);border:1px solid var(--good);text-align:start}
 .punchbox.compact-done .cdone{font-size:.95rem;font-weight:700;color:var(--good);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .punchbox.compact-done .cdone-edit{flex:0 0 auto;padding:2px 4px;font-size:.95rem;line-height:1}
+
+/* v48 home audit: notice board, salary/remittance separate, compact */
+#tab-home #h-noticeboard{margin:16px 0;padding:16px}
+#tab-home .nbt{font-size:16px;font-weight:800;margin:0 0 8px}
+#tab-home .nbnotice{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:start;background:rgba(255,193,7,.10);border:0;border-top:1px solid var(--h3-line);color:#FFE9A8;font-size:14px;line-height:1.43;padding:8px 0;min-height:48px;overflow-wrap:anywhere}
+#tab-home .nbnotice .nbgo{flex:0 0 auto;font-size:20px;color:var(--h3-mut)}
+#tab-home .nbrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--h3-line);font-size:14px;min-width:0}
+#tab-home .nbrow .nbd{flex:0 0 auto;font-size:12px;color:var(--h3-mut)}
+#tab-home .nbrow b{flex:1 1 auto;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tab-home .nbrow .nbin{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--h3-lime);white-space:nowrap}
+#tab-home .nbrow.soon .nbin{color:#FF9B8A}
+#tab-home .home-sec{font-size:14px;font-weight:800;color:var(--h3-mut);margin:16px 0 8px}
+#tab-home .home-sec:first-child{margin-top:0}
+#tab-home .home-hero-btn{display:block;width:100%;text-align:start;cursor:pointer;font:inherit;color:#fff}
+#tab-home .home-hero .hcap{font-size:12px;line-height:1.33;color:var(--h3-mut);margin-top:8px;overflow-wrap:anywhere;position:relative;z-index:1}
+#tab-home .home-tiles.one{grid-template-columns:1fr;margin:0}
+#tab-home .home-tile.win{min-height:0;width:100%}
 </style>
 </head>
 <body>
@@ -702,7 +719,7 @@ header.top .clock{display:flex;align-items:center;min-height:48px;padding:8px 16
       <div class="dayinfo" id="h-dayinfo"></div>
     </div>
     <div class="card punchbox" id="punchbox"></div>
-    <div id="h-stats"></div>
+    <div class="nexthol" id="h-noticeboard"><div class="nbt" data-t="nb_title"></div><div id="h-notices"></div><div id="h-next"></div></div>
     <div class="card" id="h-summary"></div>
     <div class="quick-grid">
       <button class="quick-btn" onclick="showTab('pay')"><span class="qi">👛</span>বেতন</button>
@@ -711,7 +728,6 @@ header.top .clock{display:flex;align-items:center;min-height:48px;padding:8px 16
       <button class="quick-btn q4" onclick="showTab('set')"><span class="qi">⚙️</span>সেটিংস</button>
     </div>
     <div class="adslot" data-slot="home"></div>
-    <div class="nexthol" id="h-next"></div>
   </section>
 
   <section id="tab-days" class="hidden">
@@ -1374,15 +1390,15 @@ function renderHomeSummary() {
     if (eff.length) { const w = eff.reduce((a, b) => b.val < a.val ? b : a);
       winHtml = `<button class="home-tile win" onclick="showTab('money');setTimeout(()=>document.getElementById('remit-card').scrollIntoView({behavior:'smooth'}),80)"><div class="tk">🏆 ${w.name}</div><div class="tv">₩${w.val.toLocaleString('en-US')}</div><div class="cap">${(DB.remitAmount == null ? 100000 : DB.remitAmount).toLocaleString('en-US')} টাকা</div></button>`; }
   } catch (_) {}
-  el.innerHTML = `<div class="home-hero"><div class="hk">👛 ${t('sum_month')}</div><div class="hv">${won(p.gross)}</div>
-    ${sv && sv.gross ? `<div>${t('sum_diff')}: <b>${sv.gross - p.gross > 0 ? '+' : sv.gross - p.gross < 0 ? '−' : ''}${won(Math.abs(sv.gross - p.gross))}</b></div>` : ''}
-    ${fxRate('BDT') ? `<div>🇧🇩 ${t('lakh_rate')} <b>${won(100000 / fxRate('BDT'))}</b></div>` : ''}</div>
-  <div class="home-tiles">
-    <button class="home-tile" onclick="showTab('pay')"><div class="tk">📅 ${t('sum_payday')}</div><div class="tv">${left === 0 ? t('today') : t('days_left', { n: num(left) })}</div><div class="muted">${dateLabel(next.toISOString().slice(0,10))}</div></button>
-    ${winHtml}
-  </div>
-  ${p.R.hourly < mw ? `<div class="badge no">${t('minwage_warn')}: ${won(p.R.hourly)} &lt; ${won(mw)}</div>` : ''}
-  ${backupOld ? `<p class="small" style="margin:10px 0 0">${t('sum_backup')}</p>` : ''}`;
+  const notices = [];
+  if (backupOld) notices.push(`<button class="nbnotice warn" onclick="showTab('set')"><span>${t('sum_backup')}</span><span class="nbgo">›</span></button>`);
+  if (p.R.hourly < mw) notices.push(`<div class="nbnotice warn"><span>${t('minwage_warn')}: ${won(p.R.hourly)} &lt; ${won(mw)}</span></div>`);
+  const nb = document.getElementById('h-notices'); if (nb) nb.innerHTML = notices.join('');
+  el.innerHTML = `<div class="home-sec">👛 বেতন</div>
+  <button class="home-hero home-hero-btn" onclick="showTab('pay')"><div class="hk">${t('sum_month')}</div><div class="hv">${won(p.gross)}</div>
+    <div class="hcap">📅 ${t('sum_payday')}: ${left === 0 ? t('today') : t('days_left', { n: num(left) })} · ${dateLabel(next.toISOString().slice(0,10))}</div>
+    ${sv && sv.gross ? `<div class="hcap">${t('sum_diff')}: <b>${sv.gross - p.gross > 0 ? '+' : sv.gross - p.gross < 0 ? '−' : ''}${won(Math.abs(sv.gross - p.gross))}</b></div>` : ''}</button>
+  ${winHtml ? `<div class="home-sec">✈️ রেমিটেন্স</div><div class="home-tiles one">${winHtml}</div>` : ''}`;
 }
 
 function renderPay() {
@@ -1590,9 +1606,9 @@ function renderHome() {
       <button class="btn btn-ghost" onclick="openDay('${td}')">${t('p_manual')}</button>`;
   }
   const m = td.slice(0, 7), p = computeMonth(m), li = leaveInfo(td.slice(0, 4));
-  renderHomeSummary(); document.getElementById('h-stats').innerHTML = `<span>${t('st_days')} <b>${t('days_unit', { n: num(p.days) })}</b></span><span>${t('st_earned')} <b class="money">${won(p.gross)}</b></span>`;
+  renderHomeSummary();
   const up = []; for (let i = 1; i <= 92 && up.length < 3; i++) { const ds = addDays(td, i), h = getHoliday(ds); if (h) up.push([ds, h, i]); }
-  document.getElementById('h-next').innerHTML = `<div class="nbt">${t('nb_title')}</div>` + (up.length ? up.map(([ds, h, i]) =>
+  document.getElementById('h-next').innerHTML = (up.length ? up.map(([ds, h, i]) =>
     `<div class="nbrow${i <= 7 ? ' soon' : ''}"><span class="nbd">${dateLabel(ds)}</span><b>🎌 ${escapeHtml(h)}</b><span class="nbin">${i === 1 ? t('nb_tomorrow') : t('nb_in', { n: num(i) })}</span></div>`).join('')
     : `<div class="small muted">${t('nb_none')}</div>`);
 }
