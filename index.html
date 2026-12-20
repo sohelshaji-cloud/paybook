@@ -377,8 +377,8 @@ body[data-tab="home"] .clock{display:none}
   @page{size:A4;margin:12mm}}
 
 /* ===== প্রিমিয়াম ডিজাইন v31 (অনুমোদিত মকআপ) ===== */
-:root{--fs:20px;--r-lg:26px;--r:20px;--pri:#12B76A;--acc:#8BE04E}
-[data-mode="dark"]{--bg:#050B0A;--surface:#0D1B18;--surface2:#12241F;--ink:#F2F7F3;--muted:#9DB8AB;--line:#1E3A32;--pri:#2EE59D;--hero:#064E3B;--good:#2EE59D;--good-bg:#0B2E22}
+:root{--fs:20px;--r-lg:26px;--r:20px}
+[data-mode="dark"][data-theme="jade"]{--bg:#050B0A;--surface:#0D1B18;--surface2:#12241F;--ink:#F2F7F3;--muted:#9DB8AB;--line:#1E3A32;--pri:#2EE59D;--hero:#064E3B;--good:#2EE59D;--good-bg:#0B2E22}
 body{background:radial-gradient(120% 60% at 80% -10%,color-mix(in srgb,var(--pri) 28%,transparent),transparent 60%),var(--bg)}
 .card{border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.18)}
 .brand{color:var(--ink);font-size:1.9rem}.brand::first-letter{color:var(--pri)}
@@ -412,6 +412,31 @@ nav.bottom button .ic{font-size:1.65rem}
 .remit-row.best{background:linear-gradient(140deg,#043D28,#00A651 60%,#0B6B4A);border-color:#D4AF37;padding:24px 18px;box-shadow:0 16px 36px rgba(0,166,81,.35)}
 .remit-row.best .rn{font-size:1.7rem}.remit-row.best .rv{font-size:2.1rem;color:#FFF3C4}.remit-row.best .rd{color:#FFE9A8;font-weight:800}
 #h-summary{border:0;background:transparent;box-shadow:none;padding:0}
+
+/* ===== v33 defect fixes ===== */
+body{padding-bottom:calc(122px + env(safe-area-inset-bottom))}
+nav.bottom button{font-size:.68rem;padding:8px 1px;line-height:1.15}
+nav.bottom button .ic{font-size:1.35rem}
+nav.bottom button span.t{white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all}
+.home-hero .hv{font-size:clamp(2rem,11vw,3.4rem);white-space:nowrap;overflow:hidden}
+.home-tile{min-width:0}.home-tile .tv{font-size:clamp(1.15rem,6vw,1.65rem);overflow-wrap:anywhere}
+.home-tiles:has(>:only-child){grid-template-columns:1fr}
+.remit-row>div{min-width:0}.remit-row .rn{overflow-wrap:anywhere}
+.remit-row .rv{font-size:clamp(1.05rem,5.6vw,1.45rem);white-space:nowrap}
+.remit-row.best .rn{font-size:clamp(1.25rem,6.5vw,1.7rem)}
+.remit-row.best .rv{font-size:clamp(1.35rem,7.5vw,2.1rem)}
+.remit-amt-wrap input{font-size:clamp(1.35rem,7vw,1.9rem)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fgrid .f{min-width:0}.fgrid label{display:block;font-weight:700;margin-bottom:6px}
+.fgrid input{width:100%;min-width:0;font-size:1.05rem;padding:12px 10px;border-radius:var(--r-sm);border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+@media (max-width:380px){.fgrid{grid-template-columns:1fr}}
+#co-card .fxc{width:52px;flex:none}
+.sum .v{font-size:clamp(1rem,5.4vw,1.5rem)}
+:root{--blue:var(--pri);--red:var(--bad);--navy:var(--pri)}
+/* theme picker must work: premium green only for jade */
+[data-theme="jade"]{--pri:#0B6B4A;--acc:#8BE04E}
+[data-mode="dark"][data-theme="jade"]{--pri:#2EE59D;--hero:#064E3B}
+[data-mode="dark"]:not([data-theme="jade"]){--bg:#0E151C;--surface:#16202A;--surface2:#1C2833;--ink:#E7EDF2;--muted:#93A3B2;--line:#283646}
 </style>
 </head>
 <body>
@@ -485,7 +510,6 @@ nav.bottom button .ic{font-size:1.65rem}
       <div class="fxrow"><span class="fxc">₩</span><input type="number" inputmode="numeric" min="0" id="co-gross" class="big" placeholder="0" oninput="coInput()"></div>
       <div id="co-result"></div>
     </div>
-      <button class="btn btn-ghost" style="margin-top:10px" onclick="shareDiffReport()" data-t="hist_share"></button></div>
     <div class="card" id="sev-card"><h2 data-t="sev_title"></h2><div id="sev-body"></div></div>
     <button class="btn btn-navy" id="slip-btn" onclick="openSlip(viewMonth)"></button>
     <p class="small muted" id="slip-wait" style="text-align:center;margin:8px 8px 0"></p>
@@ -1614,9 +1638,9 @@ const REMIT = [
 /* rates.json: GitHub Actions প্রতি ঘণ্টায় কোম্পানির ওয়েবসাইট থেকে আসল রেট আনে */
 let REMIT_RATES = null;
 try { REMIT_RATES = JSON.parse(localStorage.getItem('paybook_rates_v1') || 'null'); } catch (_) { REMIT_RATES = null; }
-let remitRatesLoading = false;
+let remitRatesLoading = false, remitRatesAt = 0;
 async function remitFetchRates() {
-  if (remitRatesLoading) return; remitRatesLoading = true;
+  if (remitRatesLoading || Date.now() - remitRatesAt < 10 * 60e3) return; remitRatesLoading = true; remitRatesAt = Date.now();
   try {
     const r = await fetch('rates.json?ts=' + Date.now(), { cache: 'no-store' });
     if (r.ok) {
@@ -1624,7 +1648,7 @@ async function remitFetchRates() {
       if (d && d.companies) {
         REMIT_RATES = d;
         try { localStorage.setItem('paybook_rates_v1', JSON.stringify(d)); } catch (_) {}
-        if (currentTab === 'money') renderRemit(); if (currentTab === 'home') renderHomeSummary();
+        if (currentTab === 'money' && document.activeElement?.id !== 'remit-amt') renderRemit(); if (currentTab === 'home') renderHomeSummary();
       }
     }
   } catch (_) {}
@@ -1640,7 +1664,8 @@ const REMIT_DEFAULT_MARGIN = { 'Hanpass': -0.003675, 'E9Pay': -0.002683, 'Gmoney
 const REMIT_FALLBACK_RATE = 0.09256; // 1 BDT ≈ 10.80 KRW, used only until live market rate arrives
 function remitRate() { return fxRate('BDT') || REMIT_FALLBACK_RATE; }
 function remitEffective(name) {
-  const amt = DB.remitAmount || 100000;
+  const amt = DB.remitAmount == null ? 100000 : DB.remitAmount;
+  if (!amt) return { val: 0, est: false, date: '' };
   const live = REMIT_RATES && REMIT_RATES.companies && REMIT_RATES.companies[name];
   if (live && live.krw_per_100k_bdt) {
     return { val: Math.round(live.krw_per_100k_bdt * amt / (REMIT_RATES.base_bdt || 100000)), est: false, date: live.updated_at || REMIT_RATES.updated_at || '', fee: live.fee_krw || 0 };
@@ -1651,9 +1676,12 @@ function remitEffective(name) {
   return { val: e.val || 0, est: false, date: e.date };
 }
 function remitAmountInput(el) {
+  const pos = el.selectionStart || 0, before = el.value.slice(0, pos).replace(/[^0-9]/g, '').length;
   const v = Number(el.value.replace(/[^0-9]/g, '')) || 0;
   el.value = v ? v.toLocaleString('en-US') : '';
-  DB.remitAmount = v || 100000; save();
+  let np = 0, seen = 0; while (np < el.value.length && seen < before) { if (/[0-9]/.test(el.value[np])) seen++; np++; }
+  try { el.setSelectionRange(np, np); } catch (_) {}
+  DB.remitAmount = v; save();
   const eff = REMIT.map(([name]) => remitEffective(name));
   const vals = eff.map(e=>e.val).filter(v=>v>0); const best = vals.length?Math.min(...vals):0;
   document.querySelectorAll('#remit-list .remit-row').forEach((row,i)=>{
@@ -1667,7 +1695,7 @@ function remitAmountInput(el) {
 function renderRemit() {
   const list = document.getElementById('remit-list'); if (!list) return;
   remitFetchRates();
-  const amt = DB.remitAmount || 100000;
+  const amt = DB.remitAmount == null ? 100000 : DB.remitAmount;
   document.getElementById('remit-market').innerHTML =
     `<div class="remit-amt-wrap"><span>৳</span><input type="text" inputmode="numeric" id="remit-amt" value="${amt.toLocaleString('en-US')}" oninput="remitAmountInput(this)"><span>BDT</span></div>`;
   const eff = REMIT.map(([name]) => remitEffective(name));
