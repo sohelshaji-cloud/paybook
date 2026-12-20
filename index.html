@@ -1701,7 +1701,7 @@ function renderRemit() {
   const vals=eff.map(e=>e.val).filter(v=>v>0); const best = vals.length?Math.min(...vals):0;
   list.innerHTML = REMIT.map(([name,url,icon,color,logo],i)=>{
     const isBest = best>0 && eff[i].val===best;
-    return `<div class="remit-row${isBest?' best':''}"><div class="rn"><span class="ricon" style="background:${color}"><img class="rlogo" src="${logo}" alt="${name} logo" onerror="this.remove()"><span class="rletter">${icon}</span></span><span class="rname">${isBest?'🏆 ':''}${name}</span></div><div><div class="rv">${eff[i].val?'₩'+eff[i].val.toLocaleString('en-US'):'—'}</div></div><a href="${url}" target="_blank" rel="noopener" aria-label="${name}">›</a></div>`;
+    return `<div class="remit-row${isBest?' best':''}"><div class="rn"><span class="ricon" style="background:${color}"><img class="rlogo" src="${logo}" alt="${name} logo" onerror="this.remove()"><span class="rletter">${icon}</span></span><span class="rname">${isBest?'🏆 ':''}${name}</span></div><div><div class="rv">${eff[i].val?'₩'+eff[i].val.toLocaleString('en-US'):'—'}</div></div></div>`;
   }).join('');
 }
 function renderRemitBest() {}
