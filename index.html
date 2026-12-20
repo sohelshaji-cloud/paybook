@@ -639,6 +639,42 @@ header.top .hbtns{flex:0 0 auto;margin-left:auto}
 #tab-home .quick-btn.q2{border-color:rgba(198,241,53,.55);background:linear-gradient(160deg,rgba(198,241,53,.16),#12181F)}
 #tab-home .nexthol{padding:16px}
 #tab-home .muted,#tab-home .small{color:var(--h3-mut)}
+
+/* v46 home researched system: 8pt grid, margin16, card16, title22 body16 label14 caption12, logo32+20, touch48 */
+header.top{padding:calc(16px + env(safe-area-inset-top)) 0 8px}
+header.top .wrap{gap:8px}
+header.top .brand{gap:8px}
+header.top .pb-logo{flex:0 0 32px;width:32px;height:32px;border-radius:8px;font-size:20px}
+header.top .pb-word{font-size:20px;line-height:1.2}
+header.top .pb-word small{margin-top:0;font-size:12px;line-height:1.33}
+header.top .langbtn{width:48px;height:48px;font-size:20px}
+header.top .clock{display:flex;align-items:center;min-height:48px;padding:8px 16px;font-size:16px}
+#tab-home{font-size:16px;line-height:1.5}
+#tab-home .clockface{padding:16px 0 8px}
+#tab-home .bigtime{font-size:32px;line-height:1.25}
+#tab-home .bigdate{font-size:14px;margin-top:8px}
+#tab-home .dayinfo{margin-top:8px;padding:8px 16px;font-size:12px}
+#tab-home .card{padding:16px;margin:16px 0;border-radius:16px}
+#tab-home .punchbox{padding:16px}
+#tab-home .punchbtn,#tab-home .btn-ghost{min-height:48px;font-size:16px;padding:8px 16px}
+#tab-home #h-stats{gap:8px;margin:16px 0}
+#tab-home #h-stats span{padding:16px;border-radius:16px;font-size:14px}
+#tab-home #h-summary{padding:0;margin:16px 0}
+#tab-home .home-hero{padding:16px;border-radius:16px;font-size:14px}
+#tab-home .home-hero .hk{font-size:14px}
+#tab-home .home-hero .hv{font-size:32px;line-height:1.25;margin:8px 0;white-space:nowrap;overflow:hidden}
+#tab-home .home-tiles{gap:8px;margin:8px 0 0}
+#tab-home .home-tile{min-height:96px;padding:16px;border-radius:16px;min-width:0;overflow:hidden}
+#tab-home .home-tile .tk{font-size:14px;line-height:1.43;overflow-wrap:anywhere}
+#tab-home .home-tile .tv{font-size:22px;line-height:1.27;margin-top:8px;overflow-wrap:anywhere}
+#tab-home .home-tile .muted,#tab-home .home-tile .cap{font-size:12px;line-height:1.33;margin-top:8px;color:var(--h3-mut)}
+#tab-home .home-tile.win .tk{color:#fff;font-size:16px;font-weight:800}
+#tab-home .quick-grid{gap:8px;margin:16px 0}
+#tab-home .quick-btn{min-height:72px;padding:8px 4px;border-radius:16px;font-size:14px;line-height:1.43}
+#tab-home .quick-btn .qi{width:40px;height:40px;border-radius:8px;font-size:20px;margin:0 auto 8px}
+#tab-home .nexthol{padding:16px;border-radius:16px;font-size:14px}
+#tab-home h2{font-size:22px;line-height:1.27;margin:0 0 16px}
+@media (max-width:380px){header.top .pb-logo{flex-basis:32px;width:32px;height:32px}header.top .pb-word{font-size:20px}}
 </style>
 </head>
 <body>
@@ -1331,7 +1367,7 @@ function renderHomeSummary() {
   try {
     const eff = REMIT.map(([name]) => ({ name, ...remitEffective(name) })).filter(e => e.val > 0);
     if (eff.length) { const w = eff.reduce((a, b) => b.val < a.val ? b : a);
-      winHtml = `<button class="home-tile win" onclick="showTab('money');setTimeout(()=>document.getElementById('remit-card').scrollIntoView({behavior:'smooth'}),80)"><div class="tk">🏆 রেমিটেন্স বিজয়ী</div><div class="tv">${w.name}</div><div>₩${w.val.toLocaleString('en-US')}</div></button>`; }
+      winHtml = `<button class="home-tile win" onclick="showTab('money');setTimeout(()=>document.getElementById('remit-card').scrollIntoView({behavior:'smooth'}),80)"><div class="tk">🏆 ${w.name}</div><div class="tv">₩${w.val.toLocaleString('en-US')}</div><div class="cap">${(DB.remitAmount == null ? 100000 : DB.remitAmount).toLocaleString('en-US')} টাকা</div></button>`; }
   } catch (_) {}
   el.innerHTML = `<div class="home-hero"><div class="hk">👛 ${t('sum_month')}</div><div class="hv">${won(p.gross)}</div>
     ${sv && sv.gross ? `<div>${t('sum_diff')}: <b>${sv.gross - p.gross > 0 ? '+' : sv.gross - p.gross < 0 ? '−' : ''}${won(Math.abs(sv.gross - p.gross))}</b></div>` : ''}
