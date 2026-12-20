@@ -463,6 +463,40 @@ nav.bottom button span.t{white-space:normal;overflow:visible;text-overflow:clip;
 [data-theme="jade"]{--pri:#0B6B4A;--acc:#8BE04E}
 [data-mode="dark"][data-theme="jade"]{--pri:#2EE59D;--hero:#064E3B}
 [data-mode="dark"]:not([data-theme="jade"]){--bg:#0E151C;--surface:#16202A;--surface2:#1C2833;--ink:#E7EDF2;--muted:#93A3B2;--line:#283646}
+
+/* ===== v39 salary page only ===== */
+#tab-pay{max-width:100%;overflow:hidden}
+#tab-pay .monthbar{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:6px;margin:12px 0}
+#tab-pay .monthbar button{border:0;background:transparent}
+#tab-pay .monthbar .m{font-size:clamp(16px,5vw,20px);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tab-pay .pay-hero{background:linear-gradient(140deg,#043D28,#00A651 60%,#0B6B4A);border:1px solid #D4AF37;border-radius:24px;box-shadow:0 16px 36px rgba(0,166,81,.32);overflow:hidden;margin:0 0 12px}
+#tab-pay .pay-hero .top{padding:20px 18px}
+#tab-pay .pay-hero .top::after{display:none}
+#tab-pay .pay-hero .lbl2{font-size:15px;font-weight:700;opacity:.92}
+#tab-pay .pay-hero .net{font-size:clamp(34px,11vw,56px);color:#fff;max-width:100%;overflow:hidden}
+#tab-pay .sal-tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:0 0 12px}
+#tab-pay .sal-tile{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;min-width:0;overflow:hidden}
+#tab-pay .sal-tile .sic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;font-size:19px;background:linear-gradient(135deg,#0B6B4A,#12B76A);margin-bottom:8px}
+#tab-pay .sal-tile.s2 .sic{background:linear-gradient(135deg,#0B4F8A,#1E9BE0)}
+#tab-pay .sal-tile.s3 .sic{background:linear-gradient(135deg,#8A6A14,#D4AF37)}
+#tab-pay .sal-tile.s4 .sic{background:linear-gradient(135deg,#065F46,#34D399)}
+#tab-pay .sal-tile .sk{font-size:14px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tab-pay .sal-tile .sv{font-family:var(--num);font-size:clamp(20px,6vw,28px);font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+#tab-pay .sal-tile .ss{font-size:14px;font-weight:700;color:#D4AF37;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+#tab-pay .card{padding:16px;margin:0 0 12px;overflow:hidden}
+#tab-pay h2{font-size:18px;margin:0 0 6px}
+#tab-pay .lines .ln{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px 0}
+#tab-pay .lines .ln .k{min-width:0;overflow-wrap:anywhere}
+#tab-pay .lines .ln .money{font-size:clamp(16px,5vw,21px);white-space:nowrap}
+#tab-pay #co-card p.small,#tab-pay #sev-body p.small{display:none}
+#tab-pay .fxrow{max-width:100%}
+#tab-pay input.big{min-width:0}
+@media (max-width:380px){
+ #tab-pay .sal-tiles{gap:8px}
+ #tab-pay .sal-tile{padding:12px}
+ #tab-pay .pay-hero .top{padding:18px 14px}
+ #tab-pay .card{padding:14px}
+}
 </style>
 </head>
 <body>
@@ -520,26 +554,27 @@ nav.bottom button span.t{white-space:normal;overflow:visible;text-overflow:clip;
       <div class="top">
         <div class="lbl2" data-t="net_label"></div>
         <div class="net" id="pay-net">₩0</div>
-        <div class="sub" id="pay-sub"></div>
         <div class="badge wait" id="pay-badge"></div>
       </div>
     </div>
-    <div class="adslot" data-slot="pay"></div>
+    <div class="sal-tiles">
+      <div class="sal-tile s1"><div class="sic">📅</div><div class="sk">কাজের দিন</div><div class="sv" id="sal-days">—</div></div>
+      <div class="sal-tile s2"><div class="sic">🕐</div><div class="sk">কাজের ঘণ্টা</div><div class="sv" id="sal-hours">—</div></div>
+      <div class="sal-tile s3"><div class="sic">⏱️</div><div class="sk" data-t="l_ot"></div><div class="sv" id="sal-ot">—</div><div class="ss" id="sal-otpay"></div></div>
+      <div class="sal-tile s4"><div class="sic">🍃</div><div class="sk" data-t="d_leave"></div><div class="sv" id="sal-leave">—</div></div>
+    </div>
     <div class="card">
       <h2 data-t="breakdown_title"></h2>
       <div class="lines" id="pay-lines"></div>
     </div>
     <div class="card" id="co-card">
       <h2 data-t="co_title"></h2>
-      <p class="small muted" data-t="co_sub" style="margin:0 0 10px"></p>
       <label class="small" for="co-gross" data-t="co_gross"></label>
       <div class="fxrow"><span class="fxc">₩</span><input type="number" inputmode="numeric" min="0" id="co-gross" class="big" placeholder="0" oninput="coInput()"></div>
       <div id="co-result"></div>
     </div>
     <div class="card" id="sev-card"><h2 data-t="sev_title"></h2><div id="sev-body"></div></div>
     <button class="btn btn-navy" id="slip-btn" onclick="openSlip(viewMonth)"></button>
-    <p class="small muted" id="slip-wait" style="text-align:center;margin:8px 8px 0"></p>
-    <p class="small muted" style="text-align:center;margin:10px 8px 18px" data-t="disclaimer"></p>
   </section>
 
   <section id="tab-money" class="hidden">
@@ -1170,18 +1205,20 @@ function renderPay() {
   document.querySelector('#tab-pay .pay-hero .lbl2').textContent = p.running ? t('running_label') : t('net_label');
   document.getElementById('pay-net').textContent = won(p.running ? p.gross : p.net);
   fitNum(document.getElementById('pay-net'));
-  document.getElementById('pay-sub').innerHTML = future ? t('future_month') : p.running
-    ? t('running_sub', { d: dateLabel(lastDay) })
-    : t('gross_minus', { g: `<span class="money">${won(p.gross)}</span>`, d: `<span class="money">${won(p.ins + p.tax + p.other)}</span>` });
+  const sd=document.getElementById('sal-days'); if(sd) sd.textContent=t('l_days',{d:num(p.days)});
+  const sh=document.getElementById('sal-hours'); if(sh) sh.textContent=hrs(p.base+p.ot+p.hol);
+  const so=document.getElementById('sal-ot'); if(so) so.textContent=hrs(p.ot);
+  const sop=document.getElementById('sal-otpay'); if(sop) sop.textContent=p.otSalary?won(p.otSalary):'';
+  const sl=document.getElementById('sal-leave'); if(sl) sl.textContent=num(p.leaveDays)+' দিন';
   const badge = document.getElementById('pay-badge');
   if (future) { badge.textContent = ''; }
   else if (p.hasAbsence && DB.cfg.mandhungOn !== false) { badge.className = 'badge no'; badge.textContent = t('badge_absent'); }
   else if (p.leaveDays && DB.cfg.mandhungOn !== false) { badge.className = 'badge no'; badge.textContent = t('badge_leave'); }
   else if (p.missing > 0) { badge.className = 'badge no'; badge.textContent = t('badge_missing', { n: num(p.missing) }); }
-  else if (DB.cfg.mandhungOn === false || p.running) { badge.className = 'badge wait'; badge.textContent = t('badge_days', { d: num(p.days), h: hrs(p.ot) }); }
+  else if (DB.cfg.mandhungOn === false || p.running) { badge.textContent = ''; }
   else if (p.full) { badge.className = 'badge ok'; badge.textContent = t('badge_full'); }
   else badge.textContent = '';
-  const out = [], row = (k, sub, v, cls = '') => out.push(`<div class="ln"><span class="k">${k}${sub ? `<small>${sub}</small>` : ''}</span><span class="money ${cls}">${v}</span></div>`);
+  const out = [], row = (k, sub, v, cls = '') => out.push(`<div class="ln"><span class="k">${k}</span><span class="money ${cls}">${v}</span></div>`);
   const R = p.R, mny = v => `<span class="money">${won(v)}</span>`;
   row(t('l_base'), DB.cfg.payType === 'monthly' ? `${t('pt_monthly')} · ${mny(R.monthly)}` : `${hrs(p.base)} × ${mny(R.hourly)}`, won(p.baseSalary));
   if (p.leaveDays) row(t('l_leave'), t('l_leave_sub', { d: num(p.leaveDays) }), won(p.leavePay));
@@ -1204,7 +1241,6 @@ function renderPay() {
   document.getElementById('pay-lines').innerHTML = out.join('');
   renderCompanyCheck(p); renderSeverance();
   const sb = document.getElementById('slip-btn'); sb.textContent = t('sl_btn'); sb.disabled = p.running; sb.style.opacity = p.running ? .45 : 1;
-  document.getElementById('slip-wait').textContent = p.running ? t('sl_wait') : '';
 }
 function dayState(ds) {
   const r = DB.records.find(x => x.date === ds), off = isOffDay(ds), td = todayStr();
