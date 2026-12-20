@@ -675,6 +675,11 @@ header.top .clock{display:flex;align-items:center;min-height:48px;padding:8px 16
 #tab-home .nexthol{padding:16px;border-radius:16px;font-size:14px}
 #tab-home h2{font-size:22px;line-height:1.27;margin:0 0 16px}
 @media (max-width:380px){header.top .pb-logo{flex-basis:32px;width:32px;height:32px}header.top .pb-word{font-size:20px}}
+
+/* v47 compact today-done one line */
+.punchbox.compact-done{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;margin:8px 0;border-radius:14px;background:var(--good-bg);border:1px solid var(--good);text-align:start}
+.punchbox.compact-done .cdone{font-size:.95rem;font-weight:700;color:var(--good);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.punchbox.compact-done .cdone-edit{flex:0 0 auto;padding:2px 4px;font-size:.95rem;line-height:1}
 </style>
 </head>
 <body>
@@ -1576,10 +1581,8 @@ function renderHome() {
     box.innerHTML = `<div class="pstate">${r.status === 'leave' ? '🏖️ ' + t('d_leave') : '📝 ' + t('today_absent')}</div>
       <button class="btn btn-ghost" onclick="openDay('${td}')">${t('p_edit')}</button>`;
   } else if (r && effHours(r) > 0) {
-    box.className = 'card punchbox done big-done';
-    box.innerHTML = `<div class="donemark">✅</div><div class="pstate">${t('p_done', { t: '' }).replace(/[:：]\s*$/, '')}</div><div class="num" style="font-size:1.3rem;font-weight:700;margin-top:4px">${r.timeIn} – ${r.timeOut}</div>
-      <div class="timer num small-t">${hrs(effHours(r))} · <span class="money">${won(dayPay(r).pay)}</span></div>${awayOf(r) ? `<div class="small" style="margin-top:4px">🚶 ${t('away_tag', { t: brkLabel(awayOf(r)) })}</div>` : ''}
-      <button class="linkbtn" onclick="openDay('${td}')">${t('p_edit')}</button>`;
+    box.className = 'card punchbox done compact-done';
+    box.innerHTML = `<span class="cdone">✅ ${t('p_done', { t: '' }).replace(/[:：]\s*$/, '')} · <span class="num">${r.timeIn}–${r.timeOut}</span> · ${hrs(effHours(r))} · <span class="money num">${won(dayPay(r).pay)}</span>${awayOf(r) ? ` · 🚶 ${brkLabel(awayOf(r))}` : ''}</span><button class="linkbtn cdone-edit" onclick="openDay('${td}')" aria-label="${t('p_edit')}">✏️</button>`;
   } else {
     box.className = 'card punchbox';
     box.innerHTML = `<div class="pstate">${t('p_ready')}</div>
