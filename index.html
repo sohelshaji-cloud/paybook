@@ -1571,7 +1571,7 @@ function remitEntry(name) {
   if (typeof v === 'object') return v;
   return { val: Number(v) || 0, amount: DB.remitAmount || 100000, margin: null, date: '' };
 }
-const REMIT_DEFAULT_MARGIN = { 'GME Remit': 0.012, 'Hanpass': 0.011, 'E9Pay': 0.013, 'GmoneyTrans': 0.0125, 'SentBe': 0.010, 'Western Union': 0.025 };
+const REMIT_DEFAULT_MARGIN = { 'GME Remit': 0.012, 'Hanpass': -0.005, 'E9Pay': 0.013, 'GmoneyTrans': 0.0125, 'SentBe': 0.010, 'Western Union': 0.025 }; // Hanpass calibrated 2026-12-20: actual ₩1,075,000 per 100,000 BDT at market ₩1,080,357
 const REMIT_FALLBACK_RATE = 0.09256; // 1 BDT ≈ 10.80 KRW, used only until live market rate arrives
 function remitRate() { return fxRate('BDT') || REMIT_FALLBACK_RATE; }
 function remitEffective(name) {
@@ -1593,7 +1593,7 @@ function remitAmountInput(el) {
     row.style.borderRadius = isBest ? '10px' : '';
     row.style.padding = isBest ? '12px 10px' : '';
     const small = row.querySelector('div.small');
-    if (small && eff[i].val) small.innerHTML = (eff[i].est ? t('remit_est') + (eff[i].date ? ' · ' + eff[i].date : '') + ': ' : '') + '<b>₩' + eff[i].val.toLocaleString('en-US') + '</b>';
+    if (small && eff[i].val) small.innerHTML = (eff[i].est && t('remit_est') ? t('remit_est') + (eff[i].date ? ' · ' + eff[i].date : '') + ': ' : '') + '<b>₩' + eff[i].val.toLocaleString('en-US') + '</b>';
     const diff = row.querySelector('.remit-diff');
     if (diff && best && eff[i].val) diff.textContent = isBest ? '🏆 সবচেয়ে কম' : 'বিজয়ীর চেয়ে ₩' + (eff[i].val - best).toLocaleString('en-US') + ' বেশি';
     const box = row.querySelector('input');
@@ -1630,7 +1630,7 @@ function renderRemit() {
         <span style="${isBest ? 'font-size:1.35rem;font-weight:800' : 'font-weight:700'}">${isBest ? '🏆 ' : ''}${name}</span>
         <a href="${url}" target="_blank" rel="noopener">${t('remit_open')} ›</a>
       </div>
-      ${eff[i].val ? `<div class="small" style="margin:4px 0">${eff[i].est ? t('remit_est') + (eff[i].date ? ' · ' + eff[i].date : '') + ': ' : ''}<b>₩${eff[i].val.toLocaleString('en-US')}</b></div>` : ''}
+      ${eff[i].val ? `<div class="small" style="margin:4px 0">${eff[i].est && t('remit_est') ? t('remit_est') + (eff[i].date ? ' · ' + eff[i].date : '') + ': ' : ''}<b>₩${eff[i].val.toLocaleString('en-US')}</b></div>` : ''}
       ${best && eff[i].val ? `<div class="small remit-diff" style="margin:2px 0">${isBest ? '🏆 সবচেয়ে কম' : 'বিজয়ীর চেয়ে ₩' + (eff[i].val - best).toLocaleString('en-US') + ' বেশি'}</div>` : ''}
       ${e && e.ts ? `<div class="small muted" style="margin:2px 0">আসল রেট লেখা: ${new Date(e.ts).toLocaleString()}</div>` : ''}
       ${e && e.date && (Date.now() - new Date(e.date)) > 7 * 864e5 ? `<div class="small" style="color:#B3261E;margin:4px 0">⚠️ ${t('remit_stale')}</div>` : ''}
@@ -1646,7 +1646,7 @@ function renderRemitBest() {
   let bestName = '', bestVal = 0, bestEst = false;
   REMIT.forEach(([name]) => { const e = remitEffective(name); if (e.val > 0 && (!bestVal || e.val < bestVal)) { bestVal = e.val; bestName = name; bestEst = e.est; } });
   el.innerHTML = bestVal ? `<div style="text-align:center;margin-top:14px">
-    <div class="small muted">${t('remit_best')}${bestEst ? ' · ' + t('remit_est') : ''}</div>
+    <div class="small muted">${t('remit_best')}${bestEst && t('remit_est') ? ' · ' + t('remit_est') : ''}</div>
     <div style="font-size:2rem;font-weight:800;color:#0E5A2C">${bestName}</div>
     <div style="font-size:1.4rem;font-weight:700">₩${bestVal.toLocaleString('en-US')}</div></div>` : '';
   const list = document.getElementById('remit-list');
