@@ -375,6 +375,34 @@ body[data-tab="home"] .clock{display:none}
   .slip .infos{grid-template-columns:repeat(4,1fr)}.slip .stats2{grid-template-columns:repeat(7,1fr)}.slip .two{grid-template-columns:1fr 1fr}
   .slip tr,.slip .st,.slip .netbox{break-inside:avoid}.slip .sec{break-after:avoid}
   @page{size:A4;margin:12mm}}
+
+/* ===== প্রিমিয়াম ডিজাইন v31 (অনুমোদিত মকআপ) ===== */
+:root{--fs:20px;--r-lg:26px;--r:20px;--pri:#12B76A;--acc:#8BE04E}
+[data-mode="dark"]{--bg:#050B0A;--surface:#0D1B18;--surface2:#12241F;--ink:#F2F7F3;--muted:#9DB8AB;--line:#1E3A32;--pri:#2EE59D;--hero:#064E3B;--good:#2EE59D;--good-bg:#0B2E22}
+body{background:radial-gradient(120% 60% at 80% -10%,color-mix(in srgb,var(--pri) 28%,transparent),transparent 60%),var(--bg)}
+.card{border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.18)}
+.brand{color:var(--ink);font-size:1.9rem}.brand::first-letter{color:var(--pri)}
+.bigtime{font-size:4.6rem}
+.pay-hero{background:linear-gradient(135deg,#052E22,#0B6B4A 55%,#12B76A);border-radius:26px;box-shadow:0 18px 40px rgba(6,78,59,.45)}
+.pay-hero .net{color:#fff}
+nav.bottom{background:transparent;border:0;padding:0 12px calc(10px + env(safe-area-inset-bottom))}
+nav.bottom .in{background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:6px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+nav.bottom button{font-size:.85rem;padding:10px 2px;border-radius:18px}
+nav.bottom button.on{background:linear-gradient(135deg,#0B6B4A,#12B76A);color:#fff}
+nav.bottom button.on::before{display:none}
+nav.bottom button .ic{font-size:1.65rem}
+.home-hero{background:linear-gradient(135deg,#052E22,#0B6B4A 55%,#12B76A);color:#fff;border-radius:26px;padding:22px;margin:14px 0;box-shadow:0 18px 40px rgba(6,78,59,.45);position:relative;overflow:hidden}
+.home-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(139,224,78,.55),transparent 70%)}
+.home-hero .hk{opacity:.9;font-weight:700}.home-hero .hv{font-family:var(--num);font-size:3.4rem;font-weight:800;line-height:1.05;margin:6px 0;position:relative;z-index:1}
+.home-tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.home-tile{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:22px;padding:18px 14px;text-align:start;min-height:132px;box-shadow:0 12px 28px rgba(0,0,0,.16)}
+.home-tile .tk{font-weight:800;font-size:1.05rem}.home-tile .tv{font-family:var(--num);font-size:1.65rem;font-weight:800;margin-top:8px;line-height:1.1}
+.home-tile.win{background:linear-gradient(150deg,#2A1E05,#6B4E08);color:#FFE9A8;border-color:#8A6A14}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.quick-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:22px;padding:20px 16px;text-align:start;font-size:1.25rem;font-weight:800;min-height:96px;box-shadow:0 12px 28px rgba(0,0,0,.14)}
+.quick-btn .qi{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;font-size:1.6rem;margin-bottom:10px;background:linear-gradient(135deg,#0B6B4A,#12B76A)}
+.quick-btn.q2 .qi{background:linear-gradient(135deg,#0B4F8A,#1E9BE0)}.quick-btn.q3 .qi{background:linear-gradient(135deg,#5B21B6,#8B5CF6)}.quick-btn.q4 .qi{background:linear-gradient(135deg,#374151,#6B7280)}
+#h-summary{border:0;background:transparent;box-shadow:none;padding:0}
 </style>
 </head>
 <body>
@@ -399,6 +427,13 @@ body[data-tab="home"] .clock{display:none}
     <div class="card punchbox" id="punchbox"></div>
     <div id="h-stats"></div>
     <div class="card" id="h-summary"></div>
+    <h2 style="margin:18px 0 4px">দ্রুত সেবা</h2>
+    <div class="quick-grid">
+      <button class="quick-btn" onclick="showTab('pay')"><span class="qi">👛</span>বেতন</button>
+      <button class="quick-btn q2" onclick="showTab('money');setTimeout(()=>document.getElementById('remit-card').scrollIntoView({behavior:'smooth'}),80)"><span class="qi">✈️</span>রেমিটেন্স</button>
+      <button class="quick-btn q3" onclick="showTab('money')"><span class="qi">📒</span>হিসাব</button>
+      <button class="quick-btn q4" onclick="showTab('set')"><span class="qi">⚙️</span>সেটিংস</button>
+    </div>
     <div class="adslot" data-slot="home"></div>
     <div class="nexthol" id="h-next"></div>
   </section>
@@ -590,7 +625,7 @@ const DEFAULT_CFG = {
   rateAuto: true, otAuto: true, punchAuto: false,
   shiftType: 'day', dayBreak: 60, nightIn: '20:00', nightOut: '08:00', nightBreak: 60, rotPeriod: 14, rotAnchor: '', rotShift: 'day', leaveTotal: 15, leaveUsedBefore: 0, leaveYear: ''
 };
-let DB = { cfg: { ...DEFAULT_CFG }, records: [], ledger: [], skip: [], companyPay: {}, setupDone: false, font: 'n', theme: 'steel', mode: 'auto' };
+let DB = { cfg: { ...DEFAULT_CFG }, records: [], ledger: [], skip: [], companyPay: {}, setupDone: false, font: 'xl', theme: 'jade', mode: 'dark' };
 let viewMonth = '', currentTab = 'home', HA = 0;
 
 /* ---------- ভাষা ---------- */
@@ -652,7 +687,7 @@ function load() {
       DB.records = Array.isArray(d.records) ? d.records : [];
       DB.ledger = Array.isArray(d.ledger) ? d.ledger : [];
       DB.skip = Array.isArray(d.skip) ? d.skip : [];
-      DB.setupDone = !!d.setupDone; DB.font = d.font || 'n'; DB.theme = d.theme || 'steel'; DB.mode = d.mode || 'auto';
+      DB.setupDone = !!d.setupDone; DB.font = d.font || 'xl'; DB.theme = d.theme || 'jade'; DB.mode = d.mode || 'dark'; DB.design31 = !!d.design31; if(!DB.design31){DB.mode='dark';DB.theme='jade';DB.font='xl';DB.design31=true;}
       // আগের বাংলা সংস্করণ ব্যবহারকারী: ভাষা না থাকলে বাংলা ধরি
       if (DB.setupDone && !DB.cfg.lang) DB.cfg.lang = 'bn';
       if (DB.setupDone && !DB.cfg.homeCurrency) { DB.cfg.homeCurrency = 'BDT'; DB.cfg.country = DB.cfg.country || 'BD'; }
@@ -1046,7 +1081,7 @@ function renderSeverance() {
 }
 function renderHomeSummary() {
   const el = document.getElementById('h-summary'); if (!el) return;
-  fxFetch();
+  fxFetch(); if (typeof remitFetchRates === 'function') remitFetchRates();
   const td = todayStr(), m = td.slice(0, 7), p = computeMonth(m);
   const sv = (DB.companyPay || {})[m];
   const payDay = Math.min(31, Math.max(1, DB.cfg.payDay || 10));
@@ -1055,11 +1090,18 @@ function renderHomeSummary() {
   const left = Math.round((next - new Date(y, mo - 1, d)) / 86400000);
   const mw = minWage(y);
   const backupOld = !DB.lastBackup || (new Date(td) - new Date(DB.lastBackup)) / 86400000 > 30;
-  el.innerHTML = `<div class="lines">
-    <div class="ln"><span class="k">${t('sum_month')}</span><span class="money"><b>${won(p.gross)}</b></span></div>
-    ${sv && sv.gross ? `<div class="ln"><span class="k">${t('sum_diff')}</span><span class="money ${sv.gross - p.gross < -1000 ? 'minus' : 'plus'}">${sv.gross - p.gross > 0 ? '+' : sv.gross - p.gross < 0 ? '−' : ''}${won(Math.abs(sv.gross - p.gross))}</span></div>` : ''}
-    ${fxRate('BDT') ? `<div class="ln"><span class="k">${t('lakh_rate')}</span><span class="money"><b>${won(100000 / fxRate('BDT'))}</b></span></div>` : ''}
-    <div class="ln"><span class="k">${t('sum_payday')}</span><span class="money">${left === 0 ? t('today') : t('days_left', { n: num(left) })}</span></div>
+  let winHtml = '';
+  try {
+    const eff = REMIT.map(([name]) => ({ name, ...remitEffective(name) })).filter(e => e.val > 0);
+    if (eff.length) { const w = eff.reduce((a, b) => b.val < a.val ? b : a);
+      winHtml = `<button class="home-tile win" onclick="showTab('money');setTimeout(()=>document.getElementById('remit-card').scrollIntoView({behavior:'smooth'}),80)"><div class="tk">🏆 রেমিটেন্স বিজয়ী</div><div class="tv">${w.name}</div><div>₩${w.val.toLocaleString('en-US')}</div></button>`; }
+  } catch (_) {}
+  el.innerHTML = `<div class="home-hero"><div class="hk">👛 ${t('sum_month')}</div><div class="hv">${won(p.gross)}</div>
+    ${sv && sv.gross ? `<div>${t('sum_diff')}: <b>${sv.gross - p.gross > 0 ? '+' : sv.gross - p.gross < 0 ? '−' : ''}${won(Math.abs(sv.gross - p.gross))}</b></div>` : ''}
+    ${fxRate('BDT') ? `<div>🇧🇩 ${t('lakh_rate')} <b>${won(100000 / fxRate('BDT'))}</b></div>` : ''}</div>
+  <div class="home-tiles">
+    <button class="home-tile" onclick="showTab('pay')"><div class="tk">📅 ${t('sum_payday')}</div><div class="tv">${left === 0 ? t('today') : t('days_left', { n: num(left) })}</div><div class="muted">${dateLabel(next.toISOString().slice(0,10))}</div></button>
+    ${winHtml}
   </div>
   ${p.R.hourly < mw ? `<div class="badge no">${t('minwage_warn')}: ${won(p.R.hourly)} &lt; ${won(mw)}</div>` : ''}
   ${backupOld ? `<p class="small" style="margin:10px 0 0">${t('sum_backup')}</p>` : ''}`;
@@ -1575,7 +1617,7 @@ async function remitFetchRates() {
       if (d && d.companies) {
         REMIT_RATES = d;
         try { localStorage.setItem('paybook_rates_v1', JSON.stringify(d)); } catch (_) {}
-        if (currentTab === 'money') renderRemit();
+        if (currentTab === 'money') renderRemit(); if (currentTab === 'home') renderHomeSummary();
       }
     }
   } catch (_) {}
