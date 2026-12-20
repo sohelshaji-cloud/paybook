@@ -598,6 +598,15 @@ body[data-tab="pay"] nav.bottom button.on{background:transparent;border:1.5px so
  #tab-pay .sal-tile .sk{font-size:14px}
  #tab-pay .sal-slip{padding:9px 10px;font-size:13px}
 }
+
+/* v43 header logo/word spacing fix */
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+header.top .brand{display:flex;align-items:center;gap:12px;flex:1 1 auto;min-width:0;line-height:1}
+header.top .pb-logo{position:static;flex:0 0 42px;width:42px;height:42px;margin:0}
+header.top .pb-word{display:block;min-width:0;font-size:30px;line-height:1.05;white-space:nowrap}
+header.top .pb-word small{display:block;margin-top:3px;font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top .hbtns{flex:0 0 auto;margin-left:auto}
+@media (max-width:380px){header.top .brand{gap:9px}header.top .pb-logo{flex-basis:38px;width:38px;height:38px}header.top .pb-word{font-size:26px}}
 </style>
 </head>
 <body>
