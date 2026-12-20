@@ -406,7 +406,7 @@ nav.bottom button .ic{font-size:1.65rem}
 .remit-amt-wrap input{flex:1;min-width:0;background:transparent;border:0;color:#fff;font-size:1.9rem;font-weight:800;text-align:center;padding:8px 0}
 .remit-amt-wrap span{color:#E8C766;font-weight:800}
 .remit-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#101A15;border:1px solid #26362D;border-radius:18px;padding:16px;margin:10px 0;color:#fff}
-.remit-row .rn{font-size:1.2rem;font-weight:800}.remit-row .rv{font-family:var(--num);font-size:1.45rem;font-weight:800;text-align:end}
+.remit-row .rn{font-size:1.2rem;font-weight:800;display:flex;align-items:center;gap:10px}.ricon{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;color:#fff;font-weight:900;font-size:1rem;flex:0 0 auto;box-shadow:0 4px 14px rgba(0,0,0,.35)}.remit-row .rv{font-family:var(--num);font-size:1.45rem;font-weight:800;text-align:end}
 .remit-row .rd{color:#9FB3A8;font-size:.9rem;text-align:end;margin-top:2px}
 .remit-row a{color:#E8C766;text-decoration:none;font-size:1.4rem;padding:4px}
 .remit-row.best{background:linear-gradient(140deg,#043D28,#00A651 60%,#0B6B4A);border-color:#D4AF37;padding:24px 18px;box-shadow:0 16px 36px rgba(0,166,81,.35)}
@@ -1631,9 +1631,9 @@ function renderFx(keep) {
 }
 /* ---------- রেমিট্যান্স রেট তুলনা ---------- */
 const REMIT = [
-  ['Hanpass', 'https://play.google.com/store/apps/details?id=com.hanpass.remittance'],
-  ['E9Pay', 'https://play.google.com/store/apps/details?id=com.e9pay.remittance2'],
-  ['GmoneyTrans', 'https://www.gmoneytrans.com']
+  ['Hanpass', 'https://play.google.com/store/apps/details?id=com.hanpass.remittance', 'H', '#00A651'],
+  ['GmoneyTrans', 'https://www.gmoneytrans.com', 'G', '#E8C766'],
+  ['E9Pay', 'https://play.google.com/store/apps/details?id=com.e9pay.remittance2', 'E9', '#3B82F6']
 ];
 /* rates.json: GitHub Actions প্রতি ঘণ্টায় কোম্পানির ওয়েবসাইট থেকে আসল রেট আনে */
 let REMIT_RATES = null;
@@ -1687,7 +1687,7 @@ function remitAmountInput(el) {
   document.querySelectorAll('#remit-list .remit-row').forEach((row,i)=>{
     const isBest = best>0 && eff[i].val===best;
     row.classList.toggle('best', isBest);
-    row.querySelector('.rn').textContent = (isBest?'🏆 ':'')+REMIT[i][0];
+    row.querySelector('.rname').textContent = (isBest?'🏆 ':'')+REMIT[i][0];
     row.querySelector('.rv').textContent = eff[i].val ? '₩'+eff[i].val.toLocaleString('en-US') : '—';
     row.querySelector('.rd').textContent = isBest ? 'সবচেয়ে কম' : (eff[i].val&&best ? '+₩'+(eff[i].val-best).toLocaleString('en-US') : '');
   });
@@ -1700,9 +1700,9 @@ function renderRemit() {
     `<div class="remit-amt-wrap"><span>৳</span><input type="text" inputmode="numeric" id="remit-amt" value="${amt.toLocaleString('en-US')}" oninput="remitAmountInput(this)"><span>BDT</span></div>`;
   const eff = REMIT.map(([name]) => remitEffective(name));
   const vals=eff.map(e=>e.val).filter(v=>v>0); const best = vals.length?Math.min(...vals):0;
-  list.innerHTML = REMIT.map(([name,url],i)=>{
+  list.innerHTML = REMIT.map(([name,url,icon,color],i)=>{
     const isBest = best>0 && eff[i].val===best;
-    return `<div class="remit-row${isBest?' best':''}"><div class="rn">${isBest?'🏆 ':''}${name}</div><div><div class="rv">${eff[i].val?'₩'+eff[i].val.toLocaleString('en-US'):'—'}</div><div class="rd">${isBest?'সবচেয়ে কম':(eff[i].val&&best?'+₩'+(eff[i].val-best).toLocaleString('en-US'):'')}</div></div><a href="${url}" target="_blank" rel="noopener" aria-label="${name}">›</a></div>`;
+    return `<div class="remit-row${isBest?' best':''}"><div class="rn"><span class="ricon" style="background:${color}">${icon}</span><span class="rname">${isBest?'🏆 ':''}${name}</span></div><div><div class="rv">${eff[i].val?'₩'+eff[i].val.toLocaleString('en-US'):'—'}</div><div class="rd">${isBest?'সবচেয়ে কম':(eff[i].val&&best?'+₩'+(eff[i].val-best).toLocaleString('en-US'):'')}</div></div><a href="${url}" target="_blank" rel="noopener" aria-label="${name}">›</a></div>`;
   }).join('');
 }
 function renderRemitBest() {}

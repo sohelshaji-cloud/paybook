@@ -159,8 +159,8 @@ def fetch_gmoney():
 
 FETCHERS = {
     "Hanpass": fetch_hanpass,
-    "E9Pay": fetch_e9pay,
     "GmoneyTrans": fetch_gmoney,
+    "E9Pay": fetch_e9pay,
 }
 
 

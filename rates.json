@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-20T04:49:03Z",
+  "updated_at": "2026-12-20T05:39:00Z",
   "base_bdt": 100000,
   "companies": {
     "Hanpass": {
       "krw_per_100k_bdt": 1076940,
       "fee_krw": 5000,
-      "updated_at": "2026-12-20T04:49:00Z",
-      "source": "website"
-    },
-    "E9Pay": {
-      "krw_per_100k_bdt": 1077450,
-      "fee_krw": 5000,
-      "updated_at": "2026-12-20T04:49:02Z",
+      "updated_at": "2026-12-20T05:38:57Z",
       "source": "website"
     },
     "GmoneyTrans": {
       "krw_per_100k_bdt": 1079157,
       "fee_krw": 5000,
-      "updated_at": "2026-12-20T04:49:03Z",
+      "updated_at": "2026-12-20T05:38:57Z",
+      "source": "website"
+    },
+    "E9Pay": {
+      "krw_per_100k_bdt": 1077450,
+      "fee_krw": 5000,
+      "updated_at": "2026-12-20T05:39:00Z",
       "source": "website"
     }
   }
