@@ -1571,7 +1571,7 @@ function remitEntry(name) {
   if (typeof v === 'object') return v;
   return { val: Number(v) || 0, amount: DB.remitAmount || 100000, margin: null, date: '' };
 }
-const REMIT_DEFAULT_MARGIN = { 'GME Remit': 0.012, 'Hanpass': -0.005, 'E9Pay': 0.013, 'GmoneyTrans': 0.0125, 'SentBe': 0.010, 'Western Union': 0.025 }; // Hanpass calibrated 2026-12-20: actual ₩1,075,000 per 100,000 BDT at market ₩1,080,357
+const REMIT_DEFAULT_MARGIN = { 'GME Remit': 0.012, 'Hanpass': -0.005, 'E9Pay': 0.013, 'GmoneyTrans': -0.00405, 'SentBe': 0.010, 'Western Union': 0.025 }; // Hanpass ₩1,075,000 and GmoneyTrans ₩1,076,000 per 100,000 BDT calibrated 2026-12-20 at market ₩1,080,357
 const REMIT_FALLBACK_RATE = 0.09256; // 1 BDT ≈ 10.80 KRW, used only until live market rate arrives
 function remitRate() { return fxRate('BDT') || REMIT_FALLBACK_RATE; }
 function remitEffective(name) {
