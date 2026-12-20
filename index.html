@@ -1508,7 +1508,7 @@ let FX = null, fxCur = '', fxLoading = false, fxFail = false;
 try { FX = JSON.parse(localStorage.getItem(FX_KEY) || 'null'); } catch (_) { FX = null; }
 function fxRate(c) { return FX && FX.rates && Number(FX.rates[c]) || 0; }
 async function fxFetch() {
-  if (fxLoading) return; if (FX && Date.now() - (FX.at || 0) < 6 * 3600e3) return;
+  if (fxLoading) return; if (FX && fxRate('BDT') && Date.now() - (FX.at || 0) < 6 * 3600e3) return;
   fxLoading = true;
   try {
     const r = await fetch('https://open.er-api.com/v6/latest/KRW', { cache: 'no-store' });
@@ -1521,7 +1521,7 @@ async function fxFetch() {
     } else fxFail = true;
   } catch (_) { fxFail = true; }
   if (fxFail) { try {
-    const r2 = await fetch('https://api.frankfurter.dev/v1/latest?base=KRW', { cache: 'no-store' });
+    const r2 = await fetch('https://theratesapi.com/api/latest?base=KRW&symbols=BDT', { cache: 'no-store' });
     const d2 = await r2.json();
     if (d2 && d2.rates && d2.rates.BDT) {
       const keep = {}; Object.keys(CURRENCIES).forEach(c => { if (d2.rates[c]) keep[c] = d2.rates[c]; });
@@ -1572,8 +1572,10 @@ function remitEntry(name) {
   return { val: Number(v) || 0, amount: DB.remitAmount || 100000, margin: null, date: '' };
 }
 const REMIT_DEFAULT_MARGIN = { 'GME Remit': 0.012, 'Hanpass': 0.011, 'E9Pay': 0.013, 'GmoneyTrans': 0.0125, 'SentBe': 0.010, 'Western Union': 0.025 };
+const REMIT_FALLBACK_RATE = 0.09256; // 1 BDT ≈ 10.80 KRW, used only until live market rate arrives
+function remitRate() { return fxRate('BDT') || REMIT_FALLBACK_RATE; }
 function remitEffective(name) {
-  const e = remitEntry(name), amt = DB.remitAmount || 100000, r = fxRate('BDT');
+  const e = remitEntry(name), amt = DB.remitAmount || 100000, r = remitRate();
   if (!e) return r ? { val: Math.round(amt / (r * (1 - (REMIT_DEFAULT_MARGIN[name] ?? 0.015)))), est: true, date: '' } : { val: 0, est: false };
   if (e.margin != null && r) return { val: Math.round(amt / (r * (1 - e.margin))), est: e.date !== todayStr() || e.amount !== amt, date: e.date };
   return { val: e.val || 0, est: false, date: e.date };
@@ -1594,12 +1596,14 @@ function remitAmountInput(el) {
     if (small && eff[i].val) small.innerHTML = (eff[i].est ? t('remit_est') + (eff[i].date ? ' · ' + eff[i].date : '') + ': ' : '') + '<b>₩' + eff[i].val.toLocaleString('en-US') + '</b>';
     const diff = row.querySelector('.remit-diff');
     if (diff && best && eff[i].val) diff.textContent = isBest ? '🏆 সবচেয়ে কম' : 'বিজয়ীর চেয়ে ₩' + (eff[i].val - best).toLocaleString('en-US') + ' বেশি';
+    const box = row.querySelector('input');
+    if (box && eff[i].val) box.value = eff[i].val.toLocaleString('en-US');
   });
   renderRemitBest();
 }
 function remitInput(name, el) {
   DB.remitRates = DB.remitRates || {};
-  const amt = DB.remitAmount || 100000, r = fxRate('BDT'), v = Number(el.value.replace(/[^0-9]/g, '')) || 0;
+  const amt = DB.remitAmount || 100000, r = remitRate(), v = Number(el.value.replace(/[^0-9]/g, '')) || 0;
   el.value = v ? v.toLocaleString('en-US') : '';
   if (!v) { delete DB.remitRates[name]; }
   else DB.remitRates[name] = { val: v, amount: amt, date: todayStr(), ts: Date.now(),
@@ -1608,9 +1612,9 @@ function remitInput(name, el) {
 }
 function renderRemit() {
   const list = document.getElementById('remit-list'); if (!list) return;
-  const amt = DB.remitAmount || 100000, r = fxRate('BDT');
-  document.getElementById('remit-market').innerHTML = (r
-    ? `${t('remit_market')}: <b>1 BDT = ${(1 / r).toFixed(2)} KRW</b> · ${t('lakh_rate')} <b>${won(100000 / r)}</b><br>` : '') +
+  const amt = DB.remitAmount || 100000, r = remitRate(), live = !!fxRate('BDT');
+  document.getElementById('remit-market').innerHTML =
+    `${t('remit_market')}${live ? '' : ' (আনুমানিক)'}: <b>1 BDT = ${(1 / r).toFixed(2)} KRW</b> · ${t('lakh_rate')} <b>${won(100000 / r)}</b><br>` +
     `<label class="small" style="display:block;text-align:center">${t('remit_amount')}</label>
      <div><input type="text" inputmode="numeric" class="big" id="remit-amt"
        style="width:100%;box-sizing:border-box;text-align:center;font-size:1.6rem;font-weight:800;padding:14px" value="${amt.toLocaleString('en-US')}"
@@ -1620,7 +1624,7 @@ function renderRemit() {
   const vals=eff.map(e=>e.val).filter(v=>v>0); const best = vals.length?Math.min(...vals):0;
   list.innerHTML = REMIT.map(([name, url], i) => {
     const e = remitEntry(name), isBest = best > 0 && eff[i].val === best;
-    const showVal = e && e.amount === amt ? e.val : '';
+    const showVal = eff[i].val || '';
     return `<div style="${isBest ? 'background:#D9F5E3;color:#0E3A22;border-radius:12px;' : 'border-bottom:1px solid #e3e8e3;'}padding:12px 10px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
         <span style="${isBest ? 'font-size:1.35rem;font-weight:800' : 'font-weight:700'}">${isBest ? '🏆 ' : ''}${name}</span>
