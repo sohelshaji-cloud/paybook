@@ -432,6 +432,32 @@ nav.bottom button span.t{white-space:normal;overflow:visible;text-overflow:clip;
 @media (max-width:380px){.fgrid{grid-template-columns:1fr}}
 #co-card .fxc{width:52px;flex:none}
 .sum .v{font-size:clamp(1rem,5.4vw,1.5rem)}
+
+/* ===== v38 remit overflow fix ===== */
+#remit-card{max-width:100%;overflow:hidden}
+#remit-list,#remit-market{max-width:100%;min-width:0}
+.remit-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;max-width:100%;overflow:hidden;padding:12px}
+.remit-row>div{min-width:0;max-width:100%}
+.remit-row .rn{display:flex;align-items:center;gap:7px;min-width:0;font-size:clamp(14px,4.2vw,19px);line-height:1.15}
+.remit-row .ricon{width:34px;height:34px;flex:0 0 34px;border-radius:10px}
+.remit-row .rname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.remit-row .rv{font-size:clamp(16px,5vw,23px);line-height:1.15;white-space:nowrap;text-align:end}
+.remit-row.best{padding:16px 12px}
+.remit-row.best .rn{font-size:clamp(16px,4.6vw,24px)}
+.remit-row.best .ricon{width:38px;height:38px;flex-basis:38px}
+.remit-row.best .rv{font-size:clamp(19px,5.6vw,30px)}
+.remit-amt-wrap{max-width:100%;overflow:hidden;padding:8px 12px;gap:8px}
+.remit-amt-wrap input{font-size:clamp(22px,7vw,34px);min-width:0}
+@media (max-width:380px){
+ .remit-row{gap:6px;padding:10px}
+ .remit-row .rn{gap:6px;font-size:14px}
+ .remit-row .ricon{width:30px;height:30px;flex-basis:30px}
+ .remit-row .rv{font-size:16.5px}
+ .remit-row.best{padding:14px 10px}
+ .remit-row.best .rn{font-size:15px}
+ .remit-row.best .ricon{width:32px;height:32px;flex-basis:32px}
+ .remit-row.best .rv{font-size:18px}
+}
 :root{--blue:var(--pri);--red:var(--bad);--navy:var(--pri)}
 /* theme picker must work: premium green only for jade */
 [data-theme="jade"]{--pri:#0B6B4A;--acc:#8BE04E}
