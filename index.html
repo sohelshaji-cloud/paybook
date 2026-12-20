@@ -491,7 +491,7 @@ nav.bottom button span.t{white-space:normal;overflow:visible;text-overflow:clip;
 #tab-pay .lines .ln{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px 0}
 #tab-pay .lines .ln .k{min-width:0;overflow-wrap:anywhere}
 #tab-pay .lines .ln .money{font-size:clamp(16px,5vw,21px);white-space:nowrap}
-#tab-pay #co-card p.small,#tab-pay #sev-body p.small{display:none}
+#tab-pay #co-card p.small,#sev-body p.small{display:none}
 #tab-pay .fxrow{max-width:100%}
 #tab-pay input.big{min-width:0}
 @media (max-width:380px){
@@ -688,7 +688,6 @@ header.top .hbtns{flex:0 0 auto;margin-left:auto}
       <div class="fxrow"><span class="fxc">₩</span><input type="number" inputmode="numeric" min="0" id="co-gross" class="big" placeholder="0" oninput="coInput()"></div>
       <div id="co-result"></div>
     </div>
-    <div class="card" id="sev-card"><h2 data-t="sev_title"></h2><div id="sev-body"></div></div>
   </section>
 
   <section id="tab-money" class="hidden">
@@ -736,6 +735,7 @@ header.top .hbtns{flex:0 0 auto;margin-left:auto}
       <button class="btn btn-navy" style="margin-top:8px" onclick="startWizard(true)" data-t="redo"></button>
     </div>
     <div class="card" id="leave-card"></div>
+    <div class="card" id="sev-card"><h2 data-t="sev_title"></h2><div id="sev-body"></div></div>
     <div class="card">
       <h2 data-t="theme_title"></h2>
       <div class="swatches" id="swatches"></div>
@@ -1351,7 +1351,7 @@ function renderPay() {
   const out = [`<div class="grp"><span>↗ ${t('l_gross')}</span><span class="money">${won(p.gross)}</span></div>`, ...inc];
   if (ded.length) out.push(`<div class="grp ded"><span>↘ কর্তন</span><span class="money">−${won(dedTotal)}</span></div>`, ...ded);
   document.getElementById('pay-lines').innerHTML = out.join('');
-  renderCompanyCheck(p); renderSeverance();
+  renderCompanyCheck(p);
   const sb = document.getElementById('slip-btn'); sb.textContent = t('sl_btn'); sb.disabled = p.running; sb.style.opacity = p.running ? .45 : 1;
 }
 function dayState(ds) {
@@ -1975,7 +1975,7 @@ function renderSettings() {
     [t('s_punch'), c.punchAuto ? t('on') : t('off'), '#punch']
   ].filter(Boolean);
   document.getElementById('set-list').innerHTML = items.map(([k, v, step]) => `<button class="set" onclick="${step === '#punch' ? 'togglePunchAuto()' : `startWizard(true,'${step}')`}"><span>${k}</span><span class="v">${escapeHtml(v)} ›</span></button>`).join('');
-  renderLeaveCard();
+  renderLeaveCard(); renderSeverance();
   document.getElementById('swatches').innerHTML = Object.entries(THEMES).map(([k, [p1, a1]]) => `<button class="sw ${DB.theme === k ? 'on' : ''}" style="background:${p1};--sw-acc:${a1}" onclick="setTheme('${k}')" aria-label="${k}"></button>`).join('');
   document.querySelectorAll('#mode-seg button').forEach(b => b.classList.toggle('on', b.dataset.v === DB.mode));
   document.getElementById('set-lang').textContent = (LANGS.find(x => x[0] === L()) || ['', 'English'])[1] + ' ›';
