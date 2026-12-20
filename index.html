@@ -526,13 +526,85 @@ nav.bottom button span.t{white-space:normal;overflow:visible;text-overflow:clip;
 #tab-pay .lines .ln .k{font-size:18px;font-weight:600}
 #tab-pay .lines .ln .money{font-family:"Barlow Condensed","Hind Siliguri",sans-serif;font-weight:700}
 #tab-pay .pay-hero,#tab-pay .pay-hero::before,#tab-pay .sal-tile,#tab-pay .sal-tile .sic,#tab-pay .card,#tab-pay .sal-prog i{animation:none!important;transition:none!important;transform:none!important}
+
+/* ===== v42 salary page like approved image: dark green premium, static ===== */
+.brand{display:flex;align-items:center;gap:10px}
+.pb-logo{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:11px;background:linear-gradient(145deg,#0B7A55,#063D2A);border:1px solid #D4AF37;color:#fff;font-size:27px;font-weight:900;line-height:1;box-shadow:inset 0 0 0 2px rgba(255,255,255,.08)}
+.pb-word{color:#fff;font-family:Georgia,"Times New Roman",serif;font-weight:700}.pb-word b{color:#19C37D;font-weight:700}
+.pb-word small{font-family:"Hind Siliguri",sans-serif}
+body[data-tab="pay"]{background:radial-gradient(90% 45% at 85% 0,rgba(18,183,106,.28),transparent 60%),linear-gradient(180deg,#042117,#020D09 55%,#010805);color:#F2FFF7}
+body[data-tab="pay"] header.top .clock,body[data-tab="pay"] .langbtn{background:#07231A;border-color:#174C38;color:#EFFFF5}
+#tab-pay{color:#F2FFF7}
+#tab-pay .sal-head h1{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:34px;line-height:1.15;margin:10px 0 0;font-weight:800}
+#tab-pay .sal-sub{color:#A9CBB8;font-size:15px;margin-top:1px}
+#tab-pay .sal-person{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 14px;min-width:0}
+#tab-pay .sal-who{display:flex;align-items:center;gap:10px;min-width:0}
+#tab-pay .sal-avatar{display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:#063D2A;border:1.5px solid #D4AF37;color:#FFE9A8;font-family:"Baloo Da 2",sans-serif;font-size:22px;font-weight:800}
+#tab-pay .sal-name{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:19px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tab-pay .monthbar{margin:0;padding:3px;background:transparent;border:1px solid #2A6B50;border-radius:14px;flex:0 0 auto}
+#tab-pay .monthbar button{width:34px;height:38px;color:#BFE9D2;font-size:22px}
+#tab-pay .monthbar .m{font-size:15px;color:#EFFFF5;min-width:0}
+#tab-pay .pay-hero{background:linear-gradient(135deg,#063D2A,#0A6B4A 58%,#0B8A5F);border:1px solid rgba(212,175,55,.75);border-radius:20px;box-shadow:0 18px 38px rgba(0,0,0,.38)}
+#tab-pay .pay-hero::before{background:radial-gradient(circle,rgba(139,224,78,.35),transparent 68%)}
+#tab-pay .sal-netrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#tab-pay .sal-en{font-size:11px;letter-spacing:.12em;color:#BFE9D2;margin-top:1px}
+#tab-pay .sal-badge{flex:0 0 auto;background:rgba(46,229,157,.18);border:1px solid rgba(46,229,157,.55);color:#B9FFDD;border-radius:999px;padding:4px 11px;font-size:14px;font-weight:800;white-space:nowrap}
+#tab-pay .pay-hero .net{font-size:clamp(38px,12vw,58px);margin-top:8px}
+#tab-pay .sal-tiles{gap:11px}
+#tab-pay .sal-tile{background:linear-gradient(160deg,#0A2A20,#051A13);border:1px solid #174C38;border-radius:18px;padding:15px;box-shadow:0 12px 26px rgba(0,0,0,.28)}
+#tab-pay .sal-tile::before{display:none}
+#tab-pay .sal-tile.s3{grid-column:auto}
+#tab-pay .sal-tilehead{display:flex;align-items:center;gap:10px;min-width:0}
+#tab-pay .sal-tilehead>span:last-child{min-width:0}
+#tab-pay .sal-tilehead small{display:block;font-size:10px;letter-spacing:.1em;color:#8FB6A2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tab-pay .sal-tile .sic{width:40px;height:40px;flex:0 0 40px;margin:0;border-radius:11px;color:#D9FFE9;font-size:21px;background:linear-gradient(145deg,#0B6B4A,#063D2A);border:1px solid #1E6B4E}
+#tab-pay .sal-tile.s2 .sic{background:linear-gradient(145deg,#0B4F8A,#062F52);border-color:#1E5B86}
+#tab-pay .sal-tile.s3 .sic{background:linear-gradient(145deg,#8A6A14,#4A3805);border-color:#8A6A14;color:#FFE9A8}
+#tab-pay .sal-tile.s4 .sic{background:linear-gradient(145deg,#065F46,#03301F)}
+#tab-pay .sal-tile .sk{display:block;font-size:16px;color:#EFFFF5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tab-pay .sal-tile .sv{font-size:clamp(23px,7vw,31px);margin-top:11px;color:#fff}
+#tab-pay .sal-tile .ss{color:#E8C766;font-size:16px;margin-top:3px}
+#tab-pay .sal-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:10px}
+#tab-pay .sal-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#12B76A,#8BE04E)}
+#tab-pay .card{background:linear-gradient(165deg,#08241B,#04150F);border:1px solid #174C38;color:#F2FFF7;border-radius:18px;box-shadow:0 12px 26px rgba(0,0,0,.28)}
+#tab-pay .sal-break h2{font-size:20px;margin-bottom:8px}
+#tab-pay .grp{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 2px 8px;font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:18px;font-weight:800}
+#tab-pay .grp .money{font-size:20px;color:#fff}
+#tab-pay .grp.ded{color:#FF8A7E;border-top:1px solid #174C38;margin-top:6px}
+#tab-pay .grp.ded .money{color:#FF8A7E}
+#tab-pay .lines .ln{border-bottom:0;padding:7px 2px 7px 14px}
+#tab-pay .lines .ln .k{font-size:16px;color:#D8EFE2;display:flex;align-items:baseline;gap:8px;min-width:0}
+#tab-pay .lines .ln .k::after{content:"";flex:1;border-bottom:1px dotted rgba(159,199,178,.45);transform:translateY(-3px)}
+#tab-pay .lines .ln .money{font-size:17px;color:#EFFFF5}
+#tab-pay .lines .ln .money.minus{color:#FFB4AC}
+#tab-pay .sal-netbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:16px;border-radius:16px;background:linear-gradient(135deg,#0A6B4A,#12B76A);border:1px solid rgba(212,175,55,.7)}
+#tab-pay .snk{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:17px;font-weight:800}
+#tab-pay .sal-netbar small{display:block;font-size:10px;letter-spacing:.12em;color:#D9F5E3}
+#tab-pay .snv{font-family:"Barlow Condensed","Hind Siliguri",sans-serif;font-size:clamp(28px,8.5vw,38px);font-weight:800;line-height:1.05;white-space:nowrap}
+#tab-pay .sal-slip{flex:0 0 auto;border:1px solid rgba(255,255,255,.65);background:rgba(3,48,31,.35);color:#fff;border-radius:999px;padding:11px 14px;font-weight:800;font-size:15px;max-width:42%}
+#tab-pay input.big,#tab-pay .fgrid input{background:#051A13;border-color:#2A6B50;color:#fff}
+#tab-pay .fxc{background:#07231A;color:#BFE9D2}
+#tab-pay .muted,#tab-pay .small{color:#A9CBB8}
+nav.bottom button .ic svg{width:25px;height:25px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body[data-tab="pay"] nav.bottom .in{background:rgba(3,20,13,.96);border-color:#174C38;border-radius:20px}
+body[data-tab="pay"] nav.bottom button{color:#A9CBB8;border-radius:14px}
+body[data-tab="pay"] nav.bottom button.on{background:transparent;border:1.5px solid #19C37D;color:#2EE59D;box-shadow:inset 0 0 18px rgba(46,229,157,.14)}
+#tab-pay *,body[data-tab="pay"] nav.bottom *{animation:none!important;transition:none!important}
+@media (max-width:380px){
+ #tab-pay .sal-head h1{font-size:30px}
+ #tab-pay .sal-person{gap:7px}#tab-pay .sal-avatar{width:40px;height:40px;flex-basis:40px}
+ #tab-pay .sal-name{font-size:16px}#tab-pay .monthbar button{width:28px}
+ #tab-pay .sal-tile{padding:12px}#tab-pay .sal-tile .sic{width:34px;height:34px;flex-basis:34px}
+ #tab-pay .sal-tile .sk{font-size:14px}
+ #tab-pay .sal-slip{padding:9px 10px;font-size:13px}
+}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <div class="brand">PayBook<small id="hello-name"></small></div>
+    <div class="brand"><span class="pb-logo" aria-hidden="true">✓</span><span class="pb-word">Pay<b>Book</b><small id="hello-name"></small></span></div>
     <div class="hbtns">
       <button class="langbtn" onclick="openLangSheet()" aria-label="Language">🌐</button>
       <div class="clock" id="clock">--:--</div>
@@ -574,26 +646,32 @@ nav.bottom button span.t{white-space:normal;overflow:visible;text-overflow:clip;
   </section>
 
   <section id="tab-pay" class="hidden">
-    <div class="monthbar">
-      <button onclick="shiftMonth(-1)" aria-label="previous">‹</button>
-      <div class="m" id="pay-month"></div>
-      <button onclick="shiftMonth(1)" aria-label="next">›</button>
+    <div class="sal-head"><h1>বেতন বিবরণী</h1><div class="sal-sub">Monthly Salary</div></div>
+    <div class="sal-person">
+      <div class="sal-who"><span class="sal-avatar" id="sal-avatar">স</span><span class="sal-name" id="sal-name">PayBook</span></div>
+      <div class="monthbar">
+        <button onclick="shiftMonth(-1)" aria-label="previous">‹</button>
+        <div class="m" id="pay-month"></div>
+        <button onclick="shiftMonth(1)" aria-label="next">›</button>
+      </div>
     </div>
     <div class="card pay-hero">
       <div class="top">
-        <div class="lbl2" data-t="net_label"></div>
+        <div class="sal-netrow"><div><div class="lbl2" data-t="net_label"></div><div class="sal-en">MONTHLY SALARY</div></div><span class="sal-badge" id="sal-badge">✓</span></div>
         <div class="net" id="pay-net">₩0</div>
         <div class="sal-prog" aria-hidden="true"><i id="sal-prog-fill"></i></div>
       </div>
     </div>
     <div class="sal-tiles">
-      <div class="sal-tile s1"><div class="sic">📅</div><div class="sk">কাজের দিন</div><div class="sv" id="sal-days">—</div></div>
-      <div class="sal-tile s2"><div class="sic">🕐</div><div class="sk">কাজের ঘণ্টা</div><div class="sv" id="sal-hours">—</div></div>
-      <div class="sal-tile s3"><div class="sic">⏱️</div><div class="sk" data-t="l_ot"></div><div class="sv" id="sal-ot">—</div><div class="ss" id="sal-otpay"></div></div>
+      <div class="sal-tile s1"><div class="sal-tilehead"><span class="sic">▦</span><span><span class="sk">কাজের দিন</span><small>WORK DAYS</small></span></div><div class="sv" id="sal-days">—</div><div class="sal-bar"><i id="sal-days-bar"></i></div></div>
+      <div class="sal-tile s2"><div class="sal-tilehead"><span class="sic">◷</span><span><span class="sk">কাজের ঘণ্টা</span><small>WORK HOURS</small></span></div><div class="sv" id="sal-hours">—</div><div class="sal-bar"><i id="sal-hours-bar"></i></div></div>
+      <div class="sal-tile s3"><div class="sal-tilehead"><span class="sic">◷</span><span><span class="sk" data-t="l_ot"></span><small>OVERTIME</small></span></div><div class="sv" id="sal-ot">—</div><div class="ss" id="sal-otpay"></div></div>
+      <div class="sal-tile s4"><div class="sal-tilehead"><span class="sic">▣</span><span><span class="sk">মোট আয়</span><small>GROSS PAY</small></span></div><div class="sv" id="sal-gross">—</div></div>
     </div>
-    <div class="card">
-      <h2 data-t="breakdown_title"></h2>
+    <div class="card sal-break">
+      <h2>আয় ও কর্তনের বিবরণ</h2>
       <div class="lines" id="pay-lines"></div>
+      <div class="sal-netbar"><div><div class="snk">নিট বেতন</div><small>NET PAY</small><div class="snv" id="sal-netbar-val">₩0</div></div><button class="sal-slip" id="slip-btn" onclick="openSlip(viewMonth)"></button></div>
     </div>
     <div class="card" id="co-card">
       <h2 data-t="co_title"></h2>
@@ -602,7 +680,6 @@ nav.bottom button span.t{white-space:normal;overflow:visible;text-overflow:clip;
       <div id="co-result"></div>
     </div>
     <div class="card" id="sev-card"><h2 data-t="sev_title"></h2><div id="sev-body"></div></div>
-    <button class="btn btn-navy" id="slip-btn" onclick="openSlip(viewMonth)"></button>
   </section>
 
   <section id="tab-money" class="hidden">
@@ -687,11 +764,11 @@ nav.bottom button span.t{white-space:normal;overflow:visible;text-overflow:clip;
 
 <nav class="bottom">
   <div class="in">
-    <button data-tab="home" class="on" onclick="showTab('home')"><span class="ic">🏠</span><span class="t" data-t="nav_home"></span></button>
-    <button data-tab="days" onclick="showTab('days')"><span class="ic">📅</span><span class="t" data-t="nav_cal"></span></button>
-    <button data-tab="pay" onclick="showTab('pay')"><span class="ic">💰</span><span class="t" data-t="nav_pay"></span></button>
-    <button data-tab="money" onclick="showTab('money')"><span class="ic">📒</span><span class="t" data-t="nav_money"></span></button>
-    <button data-tab="set" onclick="showTab('set')"><span class="ic">⚙️</span><span class="t" data-t="nav_set"></span></button>
+    <button data-tab="home" class="on" onclick="showTab('home')"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="t" data-t="nav_home"></span></button>
+    <button data-tab="days" onclick="showTab('days')"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="t" data-t="nav_cal"></span></button>
+    <button data-tab="pay" onclick="showTab('pay')"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12h5v4h-5a2 2 0 0 1 0-4zM3 10h18"/></svg></span><span class="t" data-t="nav_pay"></span></button>
+    <button data-tab="money" onclick="showTab('money')"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2-3-2V4a1 1 0 0 1 1-1z"/><path d="M8 8h8M8 12h8"/></svg></span><span class="t" data-t="nav_money"></span></button>
+    <button data-tab="set" onclick="showTab('set')"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg></span><span class="t" data-t="nav_set"></span></button>
   </div>
 </nav>
 
@@ -1240,25 +1317,30 @@ function renderPay() {
   const sh=document.getElementById('sal-hours'); if(sh) sh.textContent=hrs(p.base+p.ot+p.hol);
   const so=document.getElementById('sal-ot'); if(so) so.textContent=hrs(p.ot);
   const sop=document.getElementById('sal-otpay'); if(sop) sop.textContent=p.otSalary?won(p.otSalary):'';
-  const out = [], row = (k, sub, v, cls = '') => out.push(`<div class="ln"><span class="k">${k}</span><span class="money ${cls}">${v}</span></div>`);
-  const R = p.R, mny = v => `<span class="money">${won(v)}</span>`;
-  row(t('l_base'), DB.cfg.payType === 'monthly' ? `${t('pt_monthly')} · ${mny(R.monthly)}` : `${hrs(p.base)} × ${mny(R.hourly)}`, won(p.baseSalary));
-  if (p.otSalary || p.ot) row(t('l_ot'), `${hrs(p.ot)} × ${mny(R.ot)}`, won(p.otSalary));
-  if (p.holSalary) row(t('l_hol'), hrs(p.hol), won(p.holSalary));
-  if (p.nsSalary) row(t('l_night'), `${t('l_night_sub')} · ${hrs(p.ns)}`, won(p.nsSalary));
+  const sg=document.getElementById('sal-gross'); if(sg) sg.textContent=won(p.gross);
+  const db=document.getElementById('sal-days-bar'); if(db) db.style.width=Math.min(100,Math.round(p.days/Math.max(1,daysIn(viewMonth))*100))+'%';
+  const hb=document.getElementById('sal-hours-bar'); if(hb) hb.style.width=Math.min(100,Math.round((p.base+p.ot+p.hol)/Math.max(1,daysIn(viewMonth)*8)*100))+'%';
+  const sn=document.getElementById('sal-name'); if(sn) sn.textContent=DB.cfg.name||'PayBook';
+  const sa=document.getElementById('sal-avatar'); if(sa) sa.textContent=(DB.cfg.name||'P').trim().charAt(0)||'P';
+  const sbd=document.getElementById('sal-badge'); if(sbd) sbd.textContent=p.running?'◷':'✓';
+  const snv=document.getElementById('sal-netbar-val'); if(snv) snv.textContent=won(netVal);
+  const inc = [], ded = [], row = (arr,k,v,cls='') => arr.push(`<div class="ln"><span class="k">${k}</span><span class="money ${cls}">${v}</span></div>`);
+  row(inc,t('l_base'),won(p.baseSalary));
+  if (p.otSalary || p.ot) row(inc,t('l_ot'),won(p.otSalary));
+  if (p.holSalary) row(inc,t('l_hol'),won(p.holSalary));
+  if (p.nsSalary) row(inc,t('l_night'),won(p.nsSalary));
   if (DB.cfg.mandhungOn !== false) {
-    if (p.running) row(t('l_mand'), t('l_mand_later'), '—', 'muted');
-    else row(t('l_mand'), p.full ? t('l_mand_ok') : t('l_mand_no'), won(p.mandhung), p.full ? 'plus' : 'muted');
+    if (p.running) row(inc,t('l_mand'),'—','muted');
+    else row(inc,t('l_mand'),won(p.mandhung),p.full?'plus':'muted');
   }
-  if (p.running) {
-    row(`<b>${t('running_label')}</b>`, t('l_days', { d: num(p.days) }), `<b>${won(p.gross)}</b>`, 'plus');
-  } else {
-    row(`<b>${t('l_gross')}</b>`, t('l_days', { d: num(p.days) }), `<b>${won(p.gross)}</b>`);
-    if (DB.cfg.insuranceOn !== false) row(t('l_ins'), t('l_ins_sub'), '−' + won(p.ins), 'minus');
-    if (DB.cfg.taxOn !== false) row(t('l_tax'), t('l_tax_sub'), '−' + won(p.tax), 'minus');
-    if (p.other) row(t('l_other'), '', '−' + won(p.other), 'minus');
-    row(`<b>${t('l_net')}</b>`, '', `<b>${won(p.net)}</b>`, 'plus');
+  let dedTotal = 0;
+  if (!p.running) {
+    if (DB.cfg.insuranceOn !== false) { row(ded,t('l_ins'),'−'+won(p.ins),'minus'); dedTotal+=p.ins; }
+    if (DB.cfg.taxOn !== false) { row(ded,t('l_tax'),'−'+won(p.tax),'minus'); dedTotal+=p.tax; }
+    if (p.other) { row(ded,t('l_other'),'−'+won(p.other),'minus'); dedTotal+=p.other; }
   }
+  const out = [`<div class="grp"><span>↗ ${t('l_gross')}</span><span class="money">${won(p.gross)}</span></div>`, ...inc];
+  if (ded.length) out.push(`<div class="grp ded"><span>↘ কর্তন</span><span class="money">−${won(dedTotal)}</span></div>`, ...ded);
   document.getElementById('pay-lines').innerHTML = out.join('');
   renderCompanyCheck(p); renderSeverance();
   const sb = document.getElementById('slip-btn'); sb.textContent = t('sl_btn'); sb.disabled = p.running; sb.style.opacity = p.running ? .45 : 1;
