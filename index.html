@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PayBook</title>
 <meta name="theme-color" content="#1e3a5f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 
@@ -497,38 +500,32 @@ nav.bottom button span.t{white-space:normal;overflow:visible;text-overflow:clip;
  #tab-pay .pay-hero .top{padding:18px 14px}
  #tab-pay .card{padding:14px}
 }
-/* ===== v40 salary page lively (salary page only) ===== */
-@keyframes salGrad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-@keyframes salShine{0%{transform:translateX(-140%) skewX(-18deg)}55%,100%{transform:translateX(240%) skewX(-18deg)}}
-@keyframes salPop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes salFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes salOrb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,12px) scale(1.15)}}
-@keyframes salBar{from{width:0}}
-#tab-pay .pay-hero{position:relative;background:linear-gradient(125deg,#043D28,#00A651,#0B6B4A,#12B76A,#043D28);background-size:220% 220%;animation:salGrad 7s ease infinite,salPop .55s ease both}
-#tab-pay .pay-hero::before{content:"";position:absolute;top:-46px;right:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,215,90,.55),rgba(255,215,90,0) 68%);animation:salOrb 5s ease-in-out infinite;pointer-events:none}
-#tab-pay .pay-hero::after{content:"";position:absolute;top:0;bottom:0;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:salShine 3.6s ease-in-out infinite;pointer-events:none}
-#tab-pay .pay-hero .top{position:relative;z-index:1}
-#tab-pay .pay-hero .net{text-shadow:0 3px 18px rgba(0,0,0,.35)}
-#tab-pay .sal-prog{height:8px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:12px;max-width:100%}
-#tab-pay .sal-prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#FFD75A,#8BE04E);box-shadow:0 0 12px rgba(255,215,90,.8);transition:width .9s cubic-bezier(.22,1,.36,1);animation:salBar .9s cubic-bezier(.22,1,.36,1)}
-#tab-pay .sal-tile{position:relative;animation:salPop .55s ease both;transition:transform .18s ease}
-#tab-pay .sal-tile:active{transform:scale(.97)}
+/* ===== v41 salary page: static premium, unique Bengali font, no movement ===== */
+#tab-pay{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;letter-spacing:0}
+#tab-pay h2,#tab-pay .monthbar .m,#tab-pay .pay-hero .lbl2,#tab-pay .sal-tile .sk,#tab-pay .lines .ln .k{font-family:"Baloo Da 2","Hind Siliguri","Noto Sans Bengali",sans-serif}
+#tab-pay .pay-hero{position:relative;background:linear-gradient(135deg,#03301F 0%,#046C4E 55%,#0A8F5F 100%);border:1px solid rgba(212,175,55,.85);box-shadow:0 14px 30px rgba(3,48,31,.35)}
+#tab-pay .pay-hero::before{content:"";position:absolute;top:-70px;right:-50px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(255,215,90,.42),rgba(255,215,90,0) 68%);pointer-events:none}
+#tab-pay .pay-hero::after{display:none}
+#tab-pay .pay-hero .top{position:relative;z-index:1;padding:22px 20px}
+#tab-pay .pay-hero .lbl2{font-size:17px;font-weight:700;color:#D9F5E3}
+#tab-pay .pay-hero .net{font-family:"Barlow Condensed","Hind Siliguri",sans-serif;font-weight:700;letter-spacing:.01em;text-shadow:0 3px 14px rgba(0,0,0,.32)}
+#tab-pay .sal-prog{height:8px;border-radius:99px;background:rgba(255,255,255,.24);overflow:hidden;margin-top:14px;max-width:100%}
+#tab-pay .sal-prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#FFD75A,#8BE04E)}
+#tab-pay .sal-tile{position:relative;border-radius:20px}
 #tab-pay .sal-tile::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#0B6B4A,#12B76A)}
-#tab-pay .sal-tile.s1{background:linear-gradient(160deg,rgba(18,183,106,.16),var(--surface) 62%);animation-delay:.05s}
-#tab-pay .sal-tile.s2{background:linear-gradient(160deg,rgba(30,155,224,.16),var(--surface) 62%);animation-delay:.12s}
+#tab-pay .sal-tile.s1{background:linear-gradient(160deg,rgba(18,183,106,.18),var(--surface) 64%)}
+#tab-pay .sal-tile.s2{background:linear-gradient(160deg,rgba(30,155,224,.18),var(--surface) 64%)}
 #tab-pay .sal-tile.s2::before{background:linear-gradient(90deg,#0B4F8A,#1E9BE0)}
-#tab-pay .sal-tile.s3{background:linear-gradient(160deg,rgba(212,175,55,.20),var(--surface) 62%);animation-delay:.19s}
+#tab-pay .sal-tile.s3{grid-column:1/-1;background:linear-gradient(160deg,rgba(212,175,55,.22),var(--surface) 64%)}
 #tab-pay .sal-tile.s3::before{background:linear-gradient(90deg,#8A6A14,#D4AF37)}
-#tab-pay .sal-tile.s4{background:linear-gradient(160deg,rgba(52,211,153,.16),var(--surface) 62%);animation-delay:.26s}
-#tab-pay .sal-tile.s4::before{background:linear-gradient(90deg,#065F46,#34D399)}
-#tab-pay .sal-tile .sic{animation:salFloat 2.8s ease-in-out infinite;box-shadow:0 8px 18px rgba(0,0,0,.22)}
-#tab-pay .sal-tile.s2 .sic{animation-delay:.35s}
-#tab-pay .sal-tile.s3 .sic{animation-delay:.7s}
-#tab-pay .sal-tile.s4 .sic{animation-delay:1.05s}
-#tab-pay .card{animation:salPop .55s ease both}
-@media (prefers-reduced-motion:reduce){
- #tab-pay .pay-hero,#tab-pay .pay-hero::before,#tab-pay .pay-hero::after,#tab-pay .sal-tile,#tab-pay .sal-tile .sic,#tab-pay .card,#tab-pay .sal-prog i{animation:none}
-}
+#tab-pay .sal-tile .sic{box-shadow:0 8px 18px rgba(0,0,0,.22)}
+#tab-pay .sal-tile .sk{font-size:16px;font-weight:700}
+#tab-pay .sal-tile .sv{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-weight:800}
+#tab-pay .card{border-radius:20px}
+#tab-pay h2{font-size:21px;font-weight:800}
+#tab-pay .lines .ln .k{font-size:18px;font-weight:600}
+#tab-pay .lines .ln .money{font-family:"Barlow Condensed","Hind Siliguri",sans-serif;font-weight:700}
+#tab-pay .pay-hero,#tab-pay .pay-hero::before,#tab-pay .sal-tile,#tab-pay .sal-tile .sic,#tab-pay .card,#tab-pay .sal-prog i{animation:none!important;transition:none!important;transform:none!important}
 </style>
 </head>
 <body>
@@ -587,14 +584,12 @@ nav.bottom button span.t{white-space:normal;overflow:visible;text-overflow:clip;
         <div class="lbl2" data-t="net_label"></div>
         <div class="net" id="pay-net">₩0</div>
         <div class="sal-prog" aria-hidden="true"><i id="sal-prog-fill"></i></div>
-        <div class="badge wait" id="pay-badge"></div>
       </div>
     </div>
     <div class="sal-tiles">
       <div class="sal-tile s1"><div class="sic">📅</div><div class="sk">কাজের দিন</div><div class="sv" id="sal-days">—</div></div>
       <div class="sal-tile s2"><div class="sic">🕐</div><div class="sk">কাজের ঘণ্টা</div><div class="sv" id="sal-hours">—</div></div>
       <div class="sal-tile s3"><div class="sic">⏱️</div><div class="sk" data-t="l_ot"></div><div class="sv" id="sal-ot">—</div><div class="ss" id="sal-otpay"></div></div>
-      <div class="sal-tile s4"><div class="sic">🍃</div><div class="sk" data-t="d_leave"></div><div class="sv" id="sal-leave">—</div></div>
     </div>
     <div class="card">
       <h2 data-t="breakdown_title"></h2>
@@ -1237,14 +1232,7 @@ function renderPay() {
   const lastDay = `${viewMonth}-${String(daysIn(viewMonth)).padStart(2, '0')}`;
   document.querySelector('#tab-pay .pay-hero .lbl2').textContent = p.running ? t('running_label') : t('net_label');
   const netEl = document.getElementById('pay-net'), netVal = p.running ? p.gross : p.net;
-  const prevVal = window._salPrev || 0; window._salPrev = netVal;
-  if (prevVal !== netVal && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    cancelAnimationFrame(window._salRaf); const t0 = performance.now();
-    const step = now => { const k = Math.min(1, (now - t0) / 750), e = 1 - Math.pow(1 - k, 3);
-      netEl.textContent = won(Math.round(prevVal + (netVal - prevVal) * e));
-      if (k < 1) window._salRaf = requestAnimationFrame(step); else fitNum(netEl); };
-    window._salRaf = requestAnimationFrame(step);
-  } else netEl.textContent = won(netVal);
+  netEl.textContent = won(netVal);
   fitNum(netEl);
   const pf = document.getElementById('sal-prog-fill');
   if (pf) pf.style.width = Math.min(100, Math.round(p.days / Math.max(1, daysIn(viewMonth)) * 100)) + '%';
@@ -1252,19 +1240,9 @@ function renderPay() {
   const sh=document.getElementById('sal-hours'); if(sh) sh.textContent=hrs(p.base+p.ot+p.hol);
   const so=document.getElementById('sal-ot'); if(so) so.textContent=hrs(p.ot);
   const sop=document.getElementById('sal-otpay'); if(sop) sop.textContent=p.otSalary?won(p.otSalary):'';
-  const sl=document.getElementById('sal-leave'); if(sl) sl.textContent=num(p.leaveDays)+' দিন';
-  const badge = document.getElementById('pay-badge');
-  if (future) { badge.textContent = ''; }
-  else if (p.hasAbsence && DB.cfg.mandhungOn !== false) { badge.className = 'badge no'; badge.textContent = t('badge_absent'); }
-  else if (p.leaveDays && DB.cfg.mandhungOn !== false) { badge.className = 'badge no'; badge.textContent = t('badge_leave'); }
-  else if (p.missing > 0) { badge.className = 'badge no'; badge.textContent = t('badge_missing', { n: num(p.missing) }); }
-  else if (DB.cfg.mandhungOn === false || p.running) { badge.textContent = ''; }
-  else if (p.full) { badge.className = 'badge ok'; badge.textContent = t('badge_full'); }
-  else badge.textContent = '';
   const out = [], row = (k, sub, v, cls = '') => out.push(`<div class="ln"><span class="k">${k}</span><span class="money ${cls}">${v}</span></div>`);
   const R = p.R, mny = v => `<span class="money">${won(v)}</span>`;
   row(t('l_base'), DB.cfg.payType === 'monthly' ? `${t('pt_monthly')} · ${mny(R.monthly)}` : `${hrs(p.base)} × ${mny(R.hourly)}`, won(p.baseSalary));
-  if (p.leaveDays) row(t('l_leave'), t('l_leave_sub', { d: num(p.leaveDays) }), won(p.leavePay));
   if (p.otSalary || p.ot) row(t('l_ot'), `${hrs(p.ot)} × ${mny(R.ot)}`, won(p.otSalary));
   if (p.holSalary) row(t('l_hol'), hrs(p.hol), won(p.holSalary));
   if (p.nsSalary) row(t('l_night'), `${t('l_night_sub')} · ${hrs(p.ns)}`, won(p.nsSalary));
